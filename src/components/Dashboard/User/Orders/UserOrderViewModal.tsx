@@ -181,7 +181,7 @@ const UserOrderViewModal: React.FC<UserOrderViewModalProps> = ({
               {currentRecord?.deliveryDate && (
                 <p className="text-sm sm:text-sm lg:text-base mb-3">
                   <span className="font-semibold">{/* Delivery Date : */}Dátum doručenia:</span>{" "}
-                  <span className="text-base-color font-medium">{formatDate(currentRecord?.deliveryDate)}</span>
+                  <span className="text-base-color font-medium">{formatDate(currentRecord?.statusTimestamps?.deliveredAt || currentRecord?.deliveryDate)}</span>
                 </p>
               )}
 
@@ -249,7 +249,7 @@ const UserOrderViewModal: React.FC<UserOrderViewModalProps> = ({
               />
               <div>
                 <p className="font-bold text-base">
-                  {currentRecord?.serviceProviderId?.name}
+                  {currentRecord?.serviceProviderId?.companyName || currentRecord?.serviceProviderId?.name}
                 </p>
               </div>
             </div>

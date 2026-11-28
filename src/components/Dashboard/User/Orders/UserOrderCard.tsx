@@ -176,7 +176,7 @@ const UserOrderCard = ({
                 <FaClock /> {/* <span>Delivery Date : </span> */}
                 <span>Dátum doručenia: </span>
               </p>
-              {formatDate(data?.deliveryDate)}
+              {formatDate(data?.statusTimestamps?.deliveredAt || data?.deliveryDate)}
             </div>
             <div className="text-sm sm:text-sm lg:text-base font-bold text-green-800 flex items-start gap-2 my-1">
               <p className="flex items-center text-nowrap gap-1">
@@ -215,7 +215,7 @@ const UserOrderCard = ({
               </div>
               {data?.cancelRequestedBy === user?.userId
                 ? "You"
-                : data?.serviceProviderId?.name}
+                : data?.serviceProviderId?.companyName || data?.serviceProviderId?.name}
             </div>
           </div>
         )}

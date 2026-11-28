@@ -67,6 +67,10 @@ const ProfessionalServiceCard = ({
               </div>
               <p>{data.mainPrice?.toFixed(2)}€ </p>
             </div>
+            {/* Service fee included */}
+            <p className="text-xs sm:text-sm text-base-color/60 pl-6 -mt-1">
+              Vrátane servisného poplatku
+            </p>
 
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">

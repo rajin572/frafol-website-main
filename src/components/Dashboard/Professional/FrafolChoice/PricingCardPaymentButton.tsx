@@ -73,6 +73,8 @@ const PricingCardPaymentButton = ({ plan, pack }: { plan: IPricingPlan, pack: IS
                         </div>
                     </Checkbox>
                 </Form.Item>
+                {/* Payment method: by card online. */}
+                <p className="text-sm mb-3">Spôsob platby: Platobnou kartou online.</p>
                 <ReuseButton htmlType="submit" variant="secondary" className="cursor-pointer" > Objednať s povinnosťou platby</ReuseButton>
             </ReusableForm>
         </div>

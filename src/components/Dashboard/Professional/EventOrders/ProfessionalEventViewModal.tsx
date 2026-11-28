@@ -260,7 +260,7 @@ const ProfessionalEventViewModal: React.FC<ProfessionalEventViewModalProps> = ({
             {(currentRecord?.status !== "pending" || activeTab === "toConfirm" || activeTab === "delivered") && currentRecord?.deliveryDate && (
               <p className="text-sm sm:text-sm lg:text-base">
                 <span className="font-semibold">{/* Delivery Date : */}Dátum doručenia:</span>{" "}
-                {`${formatDate(currentRecord?.deliveryDate)}`}
+                {`${formatDate(currentRecord?.statusTimestamps?.deliveredAt || currentRecord?.deliveryDate)}`}
               </p>
             )}
             <p className="text-sm sm:text-sm lg:text-base mt-1">
@@ -299,7 +299,7 @@ const ProfessionalEventViewModal: React.FC<ProfessionalEventViewModalProps> = ({
               {currentRecord?.deliveryDate && (
                 <p className="text-sm sm:text-sm lg:text-base mb-3">
                   <span className="font-semibold">{/* Delivery Date : */}Dátum doručenia:</span>{" "}
-                  <span className="text-base-color font-medium">{formatDate(currentRecord?.deliveryDate)}</span>
+                  <span className="text-base-color font-medium">{formatDate(currentRecord?.statusTimestamps?.deliveredAt || currentRecord?.deliveryDate)}</span>
                 </p>
               )}
 

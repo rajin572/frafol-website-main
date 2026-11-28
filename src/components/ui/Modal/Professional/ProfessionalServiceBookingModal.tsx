@@ -154,6 +154,10 @@ const ProfessionalServiceBookingModal: React.FC<
                 </div>
                 <p className="text-sm sm:text-sm lg:text-base">{packageData?.mainPrice?.toFixed(2)}€</p>
               </div>
+              {/* Service fee included */}
+              <p className="text-xs sm:text-sm text-base-color/60 pl-6 -mt-0.5">
+                Vrátane servisného poplatku
+              </p>
 
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1">
@@ -355,6 +359,10 @@ const ProfessionalServiceBookingModal: React.FC<
               </Checkbox>
             </Form.Item> */}
 
+            {/* The request is non-binding. Once the creator approves it, you can pay for the package by card online. The reservation is confirmed only after payment. */}
+            <p className="text-sm sm:text-sm lg:text-base font-medium mt-2">
+              Odoslanie žiadosti je nezáväzné. Keď tvorca žiadosť schváli, môžete balík zaplatiť kartou online. Rezervácia bude potvrdená až po zaplatení.
+            </p>
             <ReuseButton htmlType="submit" variant="secondary" className="mt-2">
               Odoslať žiadosť o rezerváciu
             </ReuseButton>

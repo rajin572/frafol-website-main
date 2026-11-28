@@ -511,7 +511,7 @@ const ProfessionalBookingModal: React.FC<ProfessionalBookingModalProps> = ({
             </Checkbox>
           </Form.Item> */}
           <p className="text-sm sm:text-sm lg:text-base font-medium mt-2">
-            Odoslanie žiadosti je nezáväzné. Rezervácia bude potvrdená až po zaplatení cenovej ponuky.
+            Odoslanie žiadosti je nezáväzné. Rezervácia bude potvrdená až po zaplatení cenovej ponuky kartou online.
           </p>
           <ReuseButton htmlType="submit" variant="secondary" className="mt-2">
             Požiadať o cenovú ponuku
