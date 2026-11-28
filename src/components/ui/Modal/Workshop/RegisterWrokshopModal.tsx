@@ -72,15 +72,15 @@ const RegisterWrokshopModal: React.FC<RegisterWrokshopModalProps<any>> = ({
 
                 isRegisterAsCompany: type === "company" ? true : false,
 
-                name: values.name,
-                streetAddress: values.streetAddress,
-                town: values.town,
-                zipCode: values.zipCode,
-                country: values.country,
-                companyName: values.companyName,
-                ICO: values.ico,
-                DIC: values.dic,
-                IC_DPH: values.ic_dph || "",
+                name: values?.name,
+                streetAddress: values?.streetAddress,
+                town: values?.town,
+                zipCode: values?.zipCode,
+                country: values?.country,
+                companyName: values?.companyName,
+                ICO: values?.ico,
+                DIC: values?.dic,
+                IC_DPH: values?.ic_dph || "",
             };
 
             if (!acceptTerms || !výslovneSúhlasím || !bolSom) {

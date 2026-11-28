@@ -53,7 +53,7 @@ const ReuseUpload = ({
 }: TUploadProps) => {
 
   const handleBeforeUpload = (file: any) => {
-    const fileSizeInMB = file.size / 1024 / 1024; // Convert bytes to MB
+    const fileSizeInMB = file?.size / 1024 / 1024; // Convert bytes to MB
 
     if (fileSizeInMB > maxFileSize) {
       toast.error(`Veľkosť súboru musí byť menšia ako ${maxFileSize} MB! Aktuálna veľkosť: ${fileSizeInMB.toFixed(2)} MB`);

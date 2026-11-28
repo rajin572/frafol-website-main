@@ -17,16 +17,16 @@ export const mergeConversations = (
   fromServer: IConversation[],
   openChatId?: string
 ): IConversation[] => {
-  const mine = new Map(onScreen.map((c) => [c?.chat?._id, c]));
+  const mine = new Map(onScreen?.map((c) => [c?.chat?._id, c]));
 
-  return fromServer.map((fresh) => {
+  return fromServer?.map((fresh) => {
     const id = fresh?.chat?._id;
     if (id && id === openChatId) return { ...fresh, unreadMessageCount: 0 };
 
     const live = mine.get(id);
     if (!live) return fresh;
 
-    const unread = Math.max(Number(fresh.unreadMessageCount) || 0, Number(live.unreadMessageCount) || 0);
+    const unread = Math.max(Number(fresh?.unreadMessageCount) || 0, Number(live?.unreadMessageCount) || 0);
     return { ...(timeOf(live) > timeOf(fresh) ? live : fresh), unreadMessageCount: unread };
   });
 };

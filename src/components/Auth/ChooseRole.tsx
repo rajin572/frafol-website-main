@@ -21,7 +21,7 @@ const ChooseRole = () => {
 
   if (storedInformation) {
     form.setFieldsValue({
-      role: parseData.role,
+      role: parseData?.role,
     });
   }
 

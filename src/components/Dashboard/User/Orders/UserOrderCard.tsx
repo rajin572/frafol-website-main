@@ -194,7 +194,7 @@ const UserOrderCard = ({
               </p>
               <p className="mt-1 px-4 text-base-color/80">
 
-                {data?.extensionRequests?.find((req) => req.status === "pending")?.reason}
+                {data?.extensionRequests?.find((req) => req?.status === "pending")?.reason}
 
               </p>
             </div>

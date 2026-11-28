@@ -417,8 +417,8 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
   const selectedRole = Form.useWatch("role", form);
 
   // Filter categories by type
-  const photographyCategories = categories?.filter(cat => cat.type === "photoGraphy") || [];
-  const videographyCategories = categories?.filter(cat => cat.type === "videoGraphy") || [];
+  const photographyCategories = categories?.filter(cat => cat?.type === "photoGraphy") || [];
+  const videographyCategories = categories?.filter(cat => cat?.type === "videoGraphy") || [];
 
   const inputStructure =
     myData?.role === "user"
@@ -432,10 +432,10 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
   const [imageUrl, setImageUrl] = useState<string>(AllImages.dummyProfile?.src);
 
   const handleImageUpload = (info: any) => {
-    if (info.file.status === "removed") {
+    if (info?.file?.status === "removed") {
       setImageUrl(AllImages.dummyProfile?.src);
     } else {
-      const file = info.file.originFileObj || info.file;
+      const file = info?.file?.originFileObj || info?.file;
       if (file) {
         setImageUrl(URL.createObjectURL(file));
       }
@@ -465,10 +465,10 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
 
     // Initialize specializations from myData
     if (myData?.photographerSpecializations) {
-      setSelectedPhotographySpecializations(myData.photographerSpecializations);
+      setSelectedPhotographySpecializations(myData?.photographerSpecializations);
     }
     if (myData?.videographerSpecializations) {
-      setSelectedVideographySpecializations(myData.videographerSpecializations);
+      setSelectedVideographySpecializations(myData?.videographerSpecializations);
     }
 
     if (myData?.profileImage?.length > 0) {
@@ -502,11 +502,11 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
     const submissionData = {
       ...values,
       photographerSpecializations:
-        values.role === "photographer" || values.role === "both"
+        values?.role === "photographer" || values?.role === "both"
           ? selectedPhotographySpecializations
           : [],
       videographerSpecializations:
-        values.role === "videographer" || values.role === "both"
+        values?.role === "videographer" || values?.role === "both"
           ? selectedVideographySpecializations
           : [],
       travelTowns: selectedTravelTowns,
@@ -693,18 +693,18 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
                       Kategórie foto služieb
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      {photographyCategories.map((category, index) => (
+                      {photographyCategories?.map((category, index) => (
                         <div
-                          key={category._id || index}
-                          className={`text-xl sm:text-sm lg:text-base w-full font-medium py-1.5 px-3 rounded cursor-pointer ${selectedPhotographySpecializations.includes(category.title)
+                          key={category?._id || index}
+                          className={`text-xl sm:text-sm lg:text-base w-full font-medium py-1.5 px-3 rounded cursor-pointer ${selectedPhotographySpecializations.includes(category?.title)
                             ? "bg-background-color border border-secondary-color text-secondary-color"
                             : "bg-background-color border border-transparent text-base-color"
                             }`}
                           onClick={() =>
-                            handleSpecializationClick(category.title, "photography")
+                            handleSpecializationClick(category?.title, "photography")
                           }
                         >
-                          {category.title}
+                          {category?.title}
                         </div>
                       ))}
                     </div>
@@ -717,18 +717,18 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
                       Kategórie video služieb
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      {videographyCategories.map((category, index) => (
+                      {videographyCategories?.map((category, index) => (
                         <div
-                          key={category._id || index}
-                          className={`text-xl sm:text-sm lg:text-base w-full font-medium py-1.5 px-3 rounded cursor-pointer ${selectedVideographySpecializations.includes(category.title)
+                          key={category?._id || index}
+                          className={`text-xl sm:text-sm lg:text-base w-full font-medium py-1.5 px-3 rounded cursor-pointer ${selectedVideographySpecializations.includes(category?.title)
                             ? "bg-background-color border border-secondary-color text-secondary-color"
                             : "bg-background-color border border-transparent text-base-color"
                             }`}
                           onClick={() =>
-                            handleSpecializationClick(category.title, "videography")
+                            handleSpecializationClick(category?.title, "videography")
                           }
                         >
-                          {category.title}
+                          {category?.title}
                         </div>
                       ))}
                     </div>

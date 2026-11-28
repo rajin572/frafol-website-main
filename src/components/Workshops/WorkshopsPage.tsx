@@ -37,8 +37,8 @@ const WorkshopsPage = ({
   return (
     <div className="py-12 sm:py-16">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-stretch gap-6">
-        {workshops.map((item) => (
-          <WorkShopsCards key={item._id} data={item} handleModalOpen={openModal} />
+        {workshops?.map((item) => (
+          <WorkShopsCards key={item?._id} data={item} handleModalOpen={openModal} />
         ))}
       </div>
       <div className="mt-14 flex justify-center items-center">

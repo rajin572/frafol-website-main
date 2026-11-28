@@ -41,8 +41,8 @@ const Bar_Chart = ({ data }: { data: ChartData[] }) => {
 
   // Custom tooltip to display the information
   const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      const value = payload[0].payload.totalEarnings; // Access your data key
+    if (active && payload && payload?.length) {
+      const value = payload[0]?.payload?.totalEarnings; // Access your data key
       return (
         <div
           style={{

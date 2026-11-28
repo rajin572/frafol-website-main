@@ -94,7 +94,7 @@ const MyAvailabilitySection = ({ myData }: { myData: IProfile }) => {
         const isSelected = selectedDates.some((d) => isSameDay(d, cloneDay));
         const isPastDate = isBefore(cloneDay, new Date());
 
-        days.push(
+        days?.push(
           <div
             key={day.toString()}
             onClick={() => !isPastDate && handleDateSelect(cloneDay)}
@@ -109,7 +109,7 @@ const MyAvailabilitySection = ({ myData }: { myData: IProfile }) => {
         );
         day = addDays(day, 1);
       }
-      rows.push(
+      rows?.push(
         <div className="grid grid-cols-7 mb-1" key={day.toString()}>
           {days}
         </div>

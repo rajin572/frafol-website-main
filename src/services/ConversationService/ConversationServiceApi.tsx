@@ -55,7 +55,7 @@ export const getMyChatList = async (search = ""): Promise<any[] | null> => {
     );
     if (!res.ok) return null;
     const data = await res.json();
-    return Array.isArray(data?.data) ? data.data : null;
+    return Array.isArray(data?.data) ? data?.data : null;
   } catch {
     return null;
   }
@@ -73,8 +73,8 @@ export const getUnreadMessageCount = async (): Promise<number | null> => {
     );
     if (!res.ok) return null;
     const data = await res.json();
-    const list: any[] = Array.isArray(data?.data) ? data.data : [];
-    return list.reduce((sum, item) => sum + (Number(item?.unreadMessageCount) || 0), 0);
+    const list: any[] = Array.isArray(data?.data) ? data?.data : [];
+    return list?.reduce((sum, item) => sum + (Number(item?.unreadMessageCount) || 0), 0);
   } catch {
     return null;
   }

@@ -21,14 +21,14 @@ const ProfessionalViewParticipentModal = ({
   // the payment one, and the final one once the workshop has taken place.
   const handlePaymentInvoiceDownload = (record: IWorkshopParticipants) =>
     downloadInvoices(
-      creatorPaymentInvoice(buildWorkshopInvoices(record, record.instructorId)),
-      `${record.orderId}-faktura-platba.pdf`
+      creatorPaymentInvoice(buildWorkshopInvoices(record, record?.instructorId)),
+      `${record?.orderId}-faktura-platba.pdf`
     );
 
   const handleFinalInvoiceDownload = (record: IWorkshopParticipants) =>
     downloadInvoices(
-      creatorFinalInvoice(buildWorkshopInvoices(record, record.instructorId)),
-      `${record.orderId}-faktura-konecna.pdf`
+      creatorFinalInvoice(buildWorkshopInvoices(record, record?.instructorId)),
+      `${record?.orderId}-faktura-konecna.pdf`
     );
 
   console.log("participantsData", participantsData);
@@ -42,7 +42,7 @@ const ProfessionalViewParticipentModal = ({
     {
       title: "Meno klienta",
       key: "name",
-      render: (record: IWorkshopParticipants) => record.companyName || record.name,
+      render: (record: IWorkshopParticipants) => record?.companyName || record?.name,
     },
     {
       title: "E-mail",

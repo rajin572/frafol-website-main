@@ -71,12 +71,12 @@ const ConversationSendMessage = ({
     if (isSending || isUploadLoading) return;
 
     // Whitespace-only text is not a message.
-    const text = (values?.message || "").trim();
+    const text = (values?.message || "")?.trim();
     if (!text && uploadedImages.length === 0) return;
 
     const data: any = {
       chatId: room,
-      ...(text.length > 0 ? { text } : {}),
+      ...(text?.length > 0 ? { text } : {}),
       ...(uploadedImages.length > 0 ? { images: uploadedImages } : {}),
     };
 
@@ -88,7 +88,7 @@ const ConversationSendMessage = ({
     setIsSending(true);
     // `timeout` makes sure the callback also runs when the server never answers, so the send
     // button cannot stay locked and the user is told the message was not sent.
-    socket.timeout(10000).emit("send-message", data, (err: any, res: any) => {
+    socket?.timeout(10000)?.emit("send-message", data, (err: any, res: any) => {
       setIsSending(false);
       if (!err && res?.success) {
         setUploadedImages([]); // Clear uploaded images after sending

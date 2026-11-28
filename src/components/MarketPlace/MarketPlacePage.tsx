@@ -60,7 +60,7 @@ const MarketPlace = async ({ searchParams }: { searchParams: any }) => {
   console.log(userData)
   return (
     <main className="pb-20">
-      {gear.length > 0 && <JsonLd data={productListSchema("Bazár foto a video techniky", "/marketplace", gear)} />}
+      {gear?.length > 0 && <JsonLd data={productListSchema("Bazár foto a video techniky", "/marketplace", gear)} />}
       {/* title="Market Place" */}
       <SectionBanner
         image={AllImages?.marketBanner?.src}

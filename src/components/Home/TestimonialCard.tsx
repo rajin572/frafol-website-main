@@ -34,7 +34,7 @@ const AuthorLink = ({
 }) => {
   return isProfessionalUser(user) && user?._id ? (
     <Link
-      href={`/professionals/${user._id}`}
+      href={`/professionals/${user?._id}`}
       className={`${className} cursor-pointer hover:opacity-80 transition-opacity`}
     >
       {children}

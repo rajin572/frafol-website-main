@@ -154,7 +154,7 @@ const ConversationChatListCard = ({
 
               {conversation?.unreadMessageCount > 0 && (
                 <span className="ml-1 px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-[#11c186] text-white shrink-0">
-                  {conversation.unreadMessageCount}
+                  {conversation?.unreadMessageCount}
                 </span>
               )}
             </div>

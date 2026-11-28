@@ -77,14 +77,14 @@ const ProfessionalAddNewPackageModal = ({
     const formData = new FormData();
 
     const data = {
-      title: values.title,
-      description: values.description,
-      price: Number(values.price),
+      title: values?.title,
+      description: values?.description,
+      price: Number(values?.price),
       mainPrice: Number(values?.mainPrice),
-      category: values.category,
-      vatAmount: Number(values.vatAmount) || 0,
-      deliveryTime: Number(values.deliveryTime),
-      duration: `${Number(values.durationUnit)} ${values.durationType}`,
+      category: values?.category,
+      vatAmount: Number(values?.vatAmount) || 0,
+      deliveryTime: Number(values?.deliveryTime),
+      duration: `${Number(values?.durationUnit)} ${values?.durationType}`,
     };
 
     console.log(data)

@@ -81,17 +81,17 @@ const ProfessionalEditWorkshop = ({
     const formData = new FormData();
 
     const data = {
-      title: values.title,
-      date: values.date,
-      time: values.time,
-      locationType: values.locationType,
-      maxParticipant: Number(values.maxParticipant),
-      location: values.location,
-      workshopLink: values.workshopLink,
-      price: Number(values.price),
-      mainPrice: Number(values.mainPrice),
-      description: values.description,
-      vatAmount: Number(values.vatAmount) || 0,
+      title: values?.title,
+      date: values?.date,
+      time: values?.time,
+      locationType: values?.locationType,
+      maxParticipant: Number(values?.maxParticipant),
+      location: values?.location,
+      workshopLink: values?.workshopLink,
+      price: Number(values?.price),
+      mainPrice: Number(values?.mainPrice),
+      description: values?.description,
+      vatAmount: Number(values?.vatAmount) || 0,
     };
 
     formData.append("data", JSON.stringify(data));
@@ -135,8 +135,8 @@ const ProfessionalEditWorkshop = ({
           form={form}
           handleFinish={onSubmit}
           onValuesChange={(changedValues) => {
-            if (changedValues.date) {
-              setSelectedDate(changedValues.date);
+            if (changedValues?.date) {
+              setSelectedDate(changedValues?.date);
               form.setFieldsValue({ time: null }); // Reset time when date changes
             }
           }}

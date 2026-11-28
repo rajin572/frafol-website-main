@@ -12,11 +12,11 @@ const ProfessionalReviewRating = ({
   const ratings = Object.entries(
     professionalUser?.starCounts ?? { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
   )
-    .map(([star, count]) => ({
+    ?.map(([star, count]) => ({
       star: parseInt(star), // Convert string to number
       count: count,
     }))
-    .reverse(); // Reverse to have the highest star count first
+    ?.reverse(); // Reverse to have the highest star count first
 
   const getPercent = (count: number) =>
     professionalUser?.totalReview > 0

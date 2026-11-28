@@ -16,7 +16,7 @@ const IncomeOverview = async ({ year }: { year: number }) => {
   );
 
   const earningStateData = await earningStateRes.json();
-  const earningState = earningStateData.data?.monthlyEarnings;
+  const earningState = earningStateData?.data?.monthlyEarnings;
 
   return (
     <div className="w-full p-3 rounded-lg flex flex-col bg-primary-color">

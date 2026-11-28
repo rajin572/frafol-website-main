@@ -75,9 +75,9 @@ const ProfessionalWorkshopCard = ({
           <div className="mt-2">
             <p className="text-sm text-gray-600  ">
               {expanded
-                ? workshop.description
-                : workshop.description.slice(0, DESCRIPTION_LIMIT)}
-              {workshop.description.length > DESCRIPTION_LIMIT && (
+                ? workshop?.description
+                : workshop?.description?.slice(0, DESCRIPTION_LIMIT)}
+              {workshop?.description?.length > DESCRIPTION_LIMIT && (
                 <button
                   onClick={() => setExpanded((prev) => !prev)}
                   className="ml-1 text-secondary-color font-semibold text-xs"

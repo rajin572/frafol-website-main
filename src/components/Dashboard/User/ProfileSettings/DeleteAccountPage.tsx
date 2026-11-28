@@ -26,7 +26,7 @@ const DeleteAccountPage = ({
   const onFinish = async (values: any) => {
     const res = await tryCatchWrapper(
       requestDeleteAccount,
-      { body: { reason: values.reason, password: values.password } },
+      { body: { reason: values?.reason, password: values?.password } },
       {
         toastLoadingMessage: "Odosiela sa žiadosť...",
         toastSuccessMessage: "Žiadosť o odstránenie účtu bola odoslaná!",

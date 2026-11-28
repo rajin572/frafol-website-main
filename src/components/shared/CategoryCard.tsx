@@ -30,7 +30,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ item }) => {
           <ArrowUpRight className="size-5 shrink-0 opacity-70 transition-opacity group-hover:opacity-100" />
         </p>
         {item?.subTitle && (
-          <p className="mt-1 text-sm text-white/75 line-clamp-2">{item.subTitle}</p>
+          <p className="mt-1 text-sm text-white/75 line-clamp-2">{item?.subTitle}</p>
         )}
       </div>
     </div>

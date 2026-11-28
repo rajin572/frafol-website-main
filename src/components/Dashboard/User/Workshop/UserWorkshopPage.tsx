@@ -34,20 +34,20 @@ const UserWorkshopPage = ({
 
   const buildInvoices = (workshop: IMyRegisteredWorkshop) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const instructor = (workshop as any).workshopId?.authorId || (workshop as any).workshop?.authorId;
+    const instructor = (workshop as any)?.workshopId?.authorId || (workshop as any)?.workshop?.authorId;
     return buildWorkshopInvoices(workshop, instructor);
   };
 
   const handleDownloadPaymentInvoices = (workshop: IMyRegisteredWorkshop) =>
     downloadInvoices(
       paymentInvoices(buildInvoices(workshop)),
-      `${workshop.orderId}-faktury-platba.pdf`
+      `${workshop?.orderId}-faktury-platba.pdf`
     );
 
   const handleDownloadFinalInvoices = (workshop: IMyRegisteredWorkshop) =>
     downloadInvoices(
       finalInvoices(buildInvoices(workshop)),
-      `${workshop.orderId}-faktury-konecne.pdf`
+      `${workshop?.orderId}-faktury-konecne.pdf`
     );
 
   const toggleDescription = (id: string) => {
@@ -72,7 +72,7 @@ const UserWorkshopPage = ({
       <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-start gap-5">
         {workshops?.map((workshop, index) => (
           <div
-            key={workshop._id || index}
+            key={workshop?._id || index}
             className="p-1.5 rounded-xl border border-background-color"
           >
             <Image
@@ -93,15 +93,15 @@ const UserWorkshopPage = ({
               {workshop?.workshop?.description && (
                 <div className="mt-2">
                   <p className="text-sm text-gray-600">
-                    {expandedIds.has(workshop._id)
-                      ? workshop.workshop.description
-                      : workshop.workshop.description.slice(0, DESCRIPTION_LIMIT)}
-                    {workshop.workshop.description.length > DESCRIPTION_LIMIT && (
+                    {expandedIds.has(workshop?._id)
+                      ? workshop?.workshop?.description
+                      : workshop?.workshop?.description?.slice(0, DESCRIPTION_LIMIT)}
+                    {workshop?.workshop?.description?.length > DESCRIPTION_LIMIT && (
                       <button
-                        onClick={() => toggleDescription(workshop._id)}
+                        onClick={() => toggleDescription(workshop?._id)}
                         className="ml-1 text-secondary-color font-semibold text-xs"
                       >
-                        {expandedIds.has(workshop._id) ? "Zobraziť menej" : "...Zobraziť viac"}
+                        {expandedIds.has(workshop?._id) ? "Zobraziť menej" : "...Zobraziť viac"}
                       </button>
                     )}
                   </p>

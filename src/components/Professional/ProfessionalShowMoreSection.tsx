@@ -23,7 +23,7 @@ const ProfessionalShowMoreSection = ({ professionalUser }: { professionalUser: I
                 type="button"
                 aria-expanded={isVisible}
                 onClick={() => setIsVisible((prev) => !prev)}
-                className="text-gray-400 text-sm sm:text-base underline underline-offset-4 cursor-pointer transition-colors hover:text-gray-600"
+                className="text-gray-400 text-sm sm:text-base cursor-pointer transition-colors hover:text-gray-600"
             >
                 Zobraziť viac informácií
             </button>

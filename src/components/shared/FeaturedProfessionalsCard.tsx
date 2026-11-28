@@ -43,7 +43,7 @@ const FeaturedProfessionalsCard: React.FC<FeaturedProfessionalsCardProps> = ({
 
         {item?.town && (
           <p className="mt-1 flex items-center gap-1.5 text-sm text-base-color/60 line-clamp-1">
-            <MapPin className="size-3.5 shrink-0" /> {item.town}
+            <MapPin className="size-3.5 shrink-0" /> {item?.town}
           </p>
         )}
 

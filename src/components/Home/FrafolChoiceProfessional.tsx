@@ -18,7 +18,7 @@ const FrafolChoiceProfessional = async () => {
     const data = await res.json();
     const professionals: IProfessional[] = data?.data?.result;
 
-    if (!professionals || professionals.length === 0) {
+    if (!professionals || professionals?.length === 0) {
         return null;
     }
 

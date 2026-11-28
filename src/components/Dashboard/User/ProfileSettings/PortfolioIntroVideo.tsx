@@ -61,8 +61,8 @@ const PortfolioIntroVideo = ({ myData }: { myData: IProfile }) => {
                 {myData?.introVideo && (
                     <div className="relative w-full max-w-[768px]">
                         <GalleryVideoPlayer
-                            src={myData.introVideo}
-                            poster={videoThumbnails[myData.introVideo]}
+                            src={myData?.introVideo}
+                            poster={videoThumbnails[myData?.introVideo]}
                             wrapperClassName="max-w-[768px] aspect-video bg-gray-200 rounded-lg"
                         />
                         <button

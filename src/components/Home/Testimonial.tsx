@@ -16,7 +16,7 @@ const Testimonial = async () => {
   const data = await res.json();
   const testimonials: ITestimonial[] = data?.data?.result || [];
 
-  if (!testimonials || testimonials.length === 0) {
+  if (!testimonials || testimonials?.length === 0) {
     return null;
   }
 

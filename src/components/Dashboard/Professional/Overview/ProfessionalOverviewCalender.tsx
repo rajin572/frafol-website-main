@@ -32,8 +32,8 @@ const ProfessionalOverviewCalendar = ({
     const now = startOfDay(new Date());
     return (
       upcomingEvents
-        ?.map((event) => new Date(event.date))
-        .filter((eventDate) => !isBefore(eventDate, now)) || []
+        ?.map((event) => new Date(event?.date))
+        ?.filter((eventDate) => !isBefore(eventDate, now)) || []
     );
   }, [upcomingEvents]);
 
@@ -86,7 +86,7 @@ const ProfessionalOverviewCalendar = ({
 
         const isPast = isBefore(startOfDay(day), startOfDay(new Date()));
 
-        days.push(
+        days?.push(
           <div
             key={day.toString()}
             className={`text-sm h-10 w-10 flex items-center justify-center mx-auto rounded-full
@@ -100,7 +100,7 @@ const ProfessionalOverviewCalendar = ({
         );
         day = addDays(day, 1);
       }
-      rows.push(
+      rows?.push(
         <div className="grid grid-cols-7 mb-1" key={day.toString()}>
           {days}
         </div>

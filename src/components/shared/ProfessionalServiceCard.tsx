@@ -50,10 +50,10 @@ const ProfessionalServiceCard = ({
             {data?.category === "photography" ? "Fotenie" : data?.category === "videography" ? "Natáčanie" : data?.category === "both" ? "Fotenie a natáčanie" : ""}
           </span>
           <p className="text-lg sm:text-xl font-bold leading-snug text-base-color mt-3">
-            {data.title}
+            {data?.title}
           </p>
           <ExpandableText
-            text={data.description}
+            text={data?.description}
             maxChars={100}
             className="text-sm sm:text-base leading-relaxed text-base-color/75 mt-1.5"
           />
@@ -65,7 +65,7 @@ const ProfessionalServiceCard = ({
                   Cena:
                 </p>
               </div>
-              <p>{data.mainPrice?.toFixed(2)}€ </p>
+              <p>{data?.mainPrice?.toFixed(2)}€ </p>
             </div>
             {/* Service fee included */}
             <p className="text-xs sm:text-sm text-base-color/60 pl-6 -mt-1">

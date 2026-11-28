@@ -204,31 +204,31 @@ const ProfessionalBookingModal: React.FC<ProfessionalBookingModalProps> = ({
 
   const onSubmit = async (values: any) => {
     const data = {
-      title: values.title,
+      title: values?.title,
       orderType: "custom",
       serviceProviderId: professionalUser?._id,
 
-      date: values.date,
-      time: values.time,
-      location: values.location,
-      budget_range: values.budget_range,
-      duration: values.duration,
-      serviceType: values.serviceType,
-      description: values.description,
+      date: values?.date,
+      time: values?.time,
+      location: values?.location,
+      budget_range: values?.budget_range,
+      duration: values?.duration,
+      serviceType: values?.serviceType,
+      description: values?.description,
 
       isRegisterAsCompany: type === "company" ? true : false,
-      name: values.name,
+      name: values?.name,
       // sureName: values.sureName,
-      streetAddress: values.streetAddress,
-      town: values.town,
-      zipCode: values.zipCode,
-      country: values.country,
+      streetAddress: values?.streetAddress,
+      town: values?.town,
+      zipCode: values?.zipCode,
+      country: values?.country,
 
-      companyName: values.companyName,
+      companyName: values?.companyName,
 
-      ICO: values.ico,
-      DIC: values.dic,
-      IC_DPH: values.ic_dph || "",
+      ICO: values?.ico,
+      DIC: values?.dic,
+      IC_DPH: values?.ic_dph || "",
     };
 
     const res = await tryCatchWrapper(
@@ -273,8 +273,8 @@ const ProfessionalBookingModal: React.FC<ProfessionalBookingModalProps> = ({
           form={form}
           handleFinish={onSubmit}
           onValuesChange={(changedValues) => {
-            if (changedValues.date) {
-              setSelectedDate(changedValues.date);
+            if (changedValues?.date) {
+              setSelectedDate(changedValues?.date);
               form.setFieldsValue({ time: null }); // Reset time when date changes
             }
           }}

@@ -111,7 +111,7 @@ const PackagesPage = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {packages?.map((item) => (
                     <ProfessionalPackageCard
-                      key={item._id}
+                      key={item?._id}
                       item={item}
                       showDeleteModal={showDeleteModal}
                       showEditModal={showEditModal}
@@ -135,7 +135,7 @@ const PackagesPage = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {packages?.map((item) => (
                     <ProfessionalPackageCard
-                      key={item._id}
+                      key={item?._id}
                       item={item}
                       showDeleteModal={showDeleteModal}
                       showEditModal={showEditModal}

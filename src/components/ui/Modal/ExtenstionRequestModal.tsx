@@ -38,7 +38,7 @@ const ExtenstionRequestModal: React.FC<ExtenstionRequestModalProps<any>> = ({
   const disabledDate = (current: any) => {
     // Ensure both dates are dayjs objects before comparing
     const deliveryDate = dayjs(currentRecord?.deliveryDate);
-    return current && current.isBefore(deliveryDate, "day"); // Disable dates before deliveryDate
+    return current && current?.isBefore(deliveryDate, "day"); // Disable dates before deliveryDate
   };
 
   return (

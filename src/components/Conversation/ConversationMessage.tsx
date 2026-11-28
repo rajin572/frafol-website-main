@@ -103,7 +103,7 @@ const ConversationMessage = ({
 
   // Scroll to bottom when new messages loaded on first page
   useEffect(() => {
-    if (page === 1 && messages.length > 0) {
+    if (page === 1 && messages?.length > 0) {
       messagesEndRef.current?.scrollIntoView({ behavior: "auto" });
     }
   }, [messages, selectedConversation?.chat?._id, page]);
@@ -123,7 +123,7 @@ const ConversationMessage = ({
         return allMessages;
       } else {
         const newMessages = allMessages?.filter(
-          (msg: any) => !prev.some((p) => p._id === msg._id)
+          (msg: any) => !prev?.some((p) => p?._id === msg?._id)
         );
         return [...newMessages, ...prev];
       }
@@ -185,7 +185,7 @@ const ConversationMessage = ({
       // The same message can arrive twice (or again with a new approval status): replace it
       // instead of showing it twice.
       const existing = message?._id
-        ? prev.findIndex((m) => m?._id === message._id)
+        ? prev?.findIndex((m) => m?._id === message?._id)
         : -1;
       if (existing !== -1) {
         const next = [...prev];
@@ -205,21 +205,21 @@ const ConversationMessage = ({
     const roomId = selectedConversation?.chat?._id;
     if (!roomId || !socket) return;
 
-    if (!socket.connected) {
-      socket.connect();
+    if (!socket?.connected) {
+      socket?.connect();
     }
 
-    const joinRoom = () => socket.emit("join", roomId.toString());
+    const joinRoom = () => socket?.emit("join", roomId.toString());
     joinRoom();
     // After a dropped connection the server forgets the room: join again on every reconnect,
     // otherwise new messages stop arriving in the open conversation.
-    socket.on("connect", joinRoom);
-    socket.on(`message_received::${roomId}`, handleMessage);
+    socket?.on("connect", joinRoom);
+    socket?.on(`message_received::${roomId}`, handleMessage);
 
     return () => {
-      socket.off("connect", joinRoom);
-      socket.off(`message_received::${roomId}`, handleMessage);
-      socket.emit("leave", roomId);
+      socket?.off("connect", joinRoom);
+      socket?.off(`message_received::${roomId}`, handleMessage);
+      socket?.emit("leave", roomId);
     };
   }, [socket, selectedConversation?.chat?._id, handleMessage]);
 
@@ -232,9 +232,9 @@ const ConversationMessage = ({
       }
       return true;
     })
-    .sort(
+    ?.sort(
       (a: any, b: any) =>
-        new Date(a.createdAt || a.time).getTime() - new Date(b.createdAt || b.time).getTime()
+        new Date(a?.createdAt || a?.time).getTime() - new Date(b?.createdAt || b?.time).getTime()
     );
 
   return (
@@ -341,7 +341,7 @@ const ConversationMessage = ({
                 ref={messagesContainerRef}
               >
                 {/* Show initial loading OR messages */}
-                {isInitialLoading && messages.length === 0 ? (
+                {isInitialLoading && messages?.length === 0 ? (
                   <div className="flex items-center justify-center h-full">
                     <SpinLoader />
                   </div>
@@ -355,9 +355,9 @@ const ConversationMessage = ({
                     )}
 
                     {/* Messages */}
-                    {convertnewMessageFirst.map((msg: IMessage) => (
+                    {convertnewMessageFirst?.map((msg: IMessage) => (
                       <ConversationMessageCard
-                        key={msg._id}
+                        key={msg?._id}
                         msg={msg}
                         userData={userData}
                         isPartnerAdmin={isAdminOrSuperAdmin}

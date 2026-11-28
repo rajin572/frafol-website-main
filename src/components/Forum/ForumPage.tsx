@@ -29,7 +29,7 @@ const ForumPage = ({
       </div>
 
       <div className="mt-8 space-y-4">
-        {communityPosts.map((item, index) => (
+        {communityPosts?.map((item, index) => (
           <ForumCard key={index} item={item} />
         ))}
       </div>

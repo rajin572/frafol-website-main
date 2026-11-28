@@ -30,35 +30,35 @@ const name = (person?: { name?: string; sureName?: string }) => [person?.name, p
 
 const creatorLine = (item: IProfessional) => {
   const parts = [ROLE[item?.role ?? ""] ?? "fotograf a kameraman"];
-  if (item?.town) parts.push(item.town);
+  if (item?.town) parts.push(item?.town);
   const min = Number(item?.minHourlyRate ?? 0);
   const max = Number(item?.maxHourlyRate ?? 0);
   if (min > 0 && max > 0) parts.push(`cena ${euro(min)} – ${euro(max)}`);
   const reviews = Number(item?.totalReview ?? 0);
   if (reviews > 0 && Number(item?.averageRating) > 0) {
-    parts.push(`hodnotenie ${Number(item.averageRating).toFixed(1).replace(".", ",")}/5 (${reviews} recenzií)`);
+    parts.push(`hodnotenie ${Number(item?.averageRating).toFixed(1).replace(".", ",")}/5 (${reviews} recenzií)`);
   }
   if (item?.hasActiveSubscription) parts.push("Frafol odporúča");
-  return `- [${name(item)}](${SITE_URL}/professionals/${item._id}): ${parts.join(", ")}`;
+  return `- [${name(item)}](${SITE_URL}/professionals/${item?._id}): ${parts.join(", ")}`;
 };
 
 const productLine = (gear: IGear) => {
   const parts = [gear?.condition === "new" ? "nové" : "použité"];
-  if (gear?.categoryId?.title) parts.push(gear.categoryId.title);
+  if (gear?.categoryId?.title) parts.push(gear?.categoryId?.title);
   const price = Number(gear?.mainPrice ?? gear?.price ?? 0);
   if (price > 0) parts.push(euro(price));
-  return `- [${gear.name}](${SITE_URL}/marketplace/${gear._id}): ${parts.join(", ")}`;
+  return `- [${gear?.name}](${SITE_URL}/marketplace/${gear?._id}): ${parts.join(", ")}`;
 };
 
 const workshopLine = (workshop: IWorkshop) => {
   const parts: string[] = [];
-  if (workshop?.date) parts.push(`${workshop.date.slice(0, 10)}${workshop?.time ? ` ${workshop.time}` : ""}`);
+  if (workshop?.date) parts.push(`${workshop?.date?.slice(0, 10)}${workshop?.time ? ` ${workshop?.time}` : ""}`);
   parts.push(/online/i.test(workshop?.locationType ?? "") ? "online" : workshop?.location || "");
   const price = Number(workshop?.mainPrice ?? workshop?.price ?? 0);
   if (price > 0) parts.push(euro(price));
   const instructor = name(workshop?.authorId);
   if (instructor) parts.push(`lektor ${instructor}`);
-  return `- ${workshop.title}: ${parts.filter(Boolean).join(", ")} (${SITE_URL}/workshops)`;
+  return `- ${workshop?.title}: ${parts.filter(Boolean).join(", ")} (${SITE_URL}/workshops)`;
 };
 
 const categoryLine = (section: "photography" | "videography", item: Category) =>
@@ -79,7 +79,7 @@ export async function GET() {
     getCategories<Category>("photoGraphy"),
     getCategories<Category>("videoGraphy"),
   ]);
-  const upcoming = workshops.filter((workshop) => (workshop?.date ?? "").slice(0, 10) >= today);
+  const upcoming = workshops?.filter((workshop) => (workshop?.date ?? "").slice(0, 10) >= today);
 
   const sections: string[] = [
     `# Frafol – fotografi a kameramani na Slovensku`,
@@ -96,19 +96,19 @@ export async function GET() {
   if (videoCategories.length) {
     sections.push(`## Kategórie natáčania\n${videoCategories.map((item) => categoryLine("videography", item)).join("\n")}`);
   }
-  if (professionals.length) {
+  if (professionals?.length) {
     sections.push(
-      `## Fotografi a kameramani (${professionals.length})\nKaždý profil obsahuje portfólio, balíky služieb s cenami, dostupnosť a recenzie klientov.\n${professionals
-        .filter((item) => name(item))
-        .map(creatorLine)
-        .join("\n")}`
+      `## Fotografi a kameramani (${professionals?.length})\nKaždý profil obsahuje portfólio, balíky služieb s cenami, dostupnosť a recenzie klientov.\n${professionals
+        ?.filter((item) => name(item))
+        ?.map(creatorLine)
+        ?.join("\n")}`
     );
   }
-  if (products.length) {
-    sections.push(`## Bazár foto a video techniky (${products.length})\n${products.filter((item) => item?.name).map(productLine).join("\n")}`);
+  if (products?.length) {
+    sections.push(`## Bazár foto a video techniky (${products?.length})\n${products?.filter((item) => item?.name)?.map(productLine)?.join("\n")}`);
   }
-  if (upcoming.length) {
-    sections.push(`## Nadchádzajúce workshopy\n${upcoming.filter((item) => item?.title).map(workshopLine).join("\n")}`);
+  if (upcoming?.length) {
+    sections.push(`## Nadchádzajúce workshopy\n${upcoming?.filter((item) => item?.title)?.map(workshopLine)?.join("\n")}`);
   }
 
   sections.push(

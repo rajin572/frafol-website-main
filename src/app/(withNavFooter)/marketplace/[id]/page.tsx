@@ -37,10 +37,10 @@ export async function generateMetadata({
   if (gear?.name) {
     const image = getMediaUrl(gear?.gallery?.[0]);
     return pageMetadata({
-      title: `${gear.name} – Foto a video technika | Frafol`,
+      title: `${gear?.name} – Foto a video technika | Frafol`,
       description: descriptionOf(gear),
       path: `/marketplace/${id}`,
-      images: image ? [{ url: image, alt: gear.name }] : undefined,
+      images: image ? [{ url: image, alt: gear?.name }] : undefined,
     });
   }
   return { title: "Bazár foto a video techniky | Frafol", alternates: { canonical: `/marketplace/${id}` } };
@@ -52,7 +52,7 @@ const descriptionOf = (gear: IGear) => {
   if (text.length >= 50) return text;
   const condition = gear?.condition === "new" ? "nové" : "použité";
   const price = Number(gear?.mainPrice ?? gear?.price ?? 0);
-  return `${gear.name} (${condition})${price > 0 ? ` za ${price.toFixed(2).replace(".", ",")} €` : ""} v bazári foto a video techniky Frafol.`;
+  return `${gear?.name} (${condition})${price > 0 ? ` za ${price.toFixed(2).replace(".", ",")} €` : ""} v bazári foto a video techniky Frafol.`;
 };
 
 const ProductDetailPage = async ({
@@ -79,7 +79,7 @@ const ProductDetailPage = async ({
             breadcrumbSchema([
               { name: "Domov", path: "/" },
               { name: "Bazár", path: "/marketplace" },
-              { name: gear.name, path: `/marketplace/${id}` },
+              { name: gear?.name, path: `/marketplace/${id}` },
             ]),
           ]}
         />

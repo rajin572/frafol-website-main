@@ -39,17 +39,17 @@ const ReportModal: React.FC<ReportModalProps> = ({
     const formData = new FormData();
     console.log(values)
     const data: Record<string, unknown> = {
-      name: values.name,
-      url: values.url,
-      reason: values.reason,
-      message: values.message,
-      agreement: values.agreement
+      name: values?.name,
+      url: values?.url,
+      reason: values?.reason,
+      message: values?.message,
+      agreement: values?.agreement
     };
-    if (user?.email || values.email) {
-      data.email = values.email;
+    if (user?.email || values?.email) {
+      data.email = values?.email;
     }
-    if (values.image) {
-      formData.append("image", values.image[0]?.originFileObj);
+    if (values?.image) {
+      formData.append("image", values?.image[0]?.originFileObj);
     }
     formData.append("data", JSON.stringify(data));
 

@@ -93,17 +93,17 @@ const PersonalInformation = () => {
   const parseData = JSON.parse(storedInformation || "{}");
 
   form.setFieldsValue({
-    name: parseData.name,
-    email: parseData.email,
-    password: parseData.password,
-    confirmPassword: parseData.password,
+    name: parseData?.name,
+    email: parseData?.email,
+    password: parseData?.password,
+    confirmPassword: parseData?.password,
   });
 
   const onFinish = (values: any) => {
     const personalInfo = {
-      name: values.name,
-      email: values.email,
-      password: values.confirmPassword,
+      name: values?.name,
+      email: values?.email,
+      password: values?.confirmPassword,
     };
 
     Cookies.set(

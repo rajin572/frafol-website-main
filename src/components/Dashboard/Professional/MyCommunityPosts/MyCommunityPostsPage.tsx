@@ -89,7 +89,7 @@ const MyCommunityPostsPage = ({
         </div>
 
         <div className="mt-16 space-y-6">
-          {myCommunityPosts.map((item, index) => (
+          {myCommunityPosts?.map((item, index) => (
             <ForumCard
               key={index}
               item={item}

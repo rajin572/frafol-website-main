@@ -47,11 +47,11 @@ const ReuseDatePicker = ({
     if (!current) return false;
 
     // Disable all dates before today
-    const isPastDate = current.isBefore(dayjs().startOf('day'));
+    const isPastDate = current?.isBefore(dayjs().startOf('day'));
 
     // Disable unavailable dates from the array
     const isUnavailable = unAllowedDate?.some((dateStr) => {
-      return current.isSame(dayjs(dateStr), 'day');
+      return current?.isSame(dayjs(dateStr), 'day');
     });
 
     return isPastDate || isUnavailable;

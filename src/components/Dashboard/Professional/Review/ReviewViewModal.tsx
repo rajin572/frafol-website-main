@@ -18,7 +18,6 @@ const ReportViewModal = ({
 
   const { userId, rating, message, createdAt } = currentRecord;
   const userName = userId?.name || "Anonymný používateľ";
-  const userEmail = userId?.email || "Bez e-mailu";
   const userProfile =
     getMediaUrl(userId?.profileImage) || AllImages.dummyProfile;
 
@@ -56,11 +55,6 @@ const ReportViewModal = ({
             <div className="flex items-center gap-2 mb-2">
               <span className="font-medium">Meno:</span>
               <span className="text-secondary-color">{userName}</span>
-            </div>
-
-            <div className="flex items-center gap-2 mb-2">
-              <span className="font-medium">{/* Email: */}E-mail:</span>
-              <span>{userEmail}</span>
             </div>
 
             <div className="flex items-center gap-2 mb-2">

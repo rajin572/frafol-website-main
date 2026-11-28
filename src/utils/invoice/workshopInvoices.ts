@@ -7,7 +7,7 @@ import { InvoiceSet } from "./invoiceTypes";
 export const buildWorkshopInvoices = (record: any, instructor: any): InvoiceSet => {
   const workshop = record?.workshopId;
   // `clientId` is only populated on some endpoints (a plain id string on others).
-  const client = typeof record?.clientId === "object" ? record.clientId : undefined;
+  const client = typeof record?.clientId === "object" ? record?.clientId : undefined;
 
   const price = workshop?.price || 0;
   const vatAmount = workshop?.vatAmount || 0;

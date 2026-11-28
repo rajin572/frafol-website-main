@@ -18,7 +18,7 @@ const Marketplace = async () => {
   const categories: IGear[] = data?.data?.result;
 
   // Nothing in stock → no section at all (same as the Frafol Choice block).
-  if (!categories || categories.length === 0) {
+  if (!categories || categories?.length === 0) {
     return null;
   }
 

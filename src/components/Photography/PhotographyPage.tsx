@@ -24,8 +24,8 @@ const PhotographyPage = async ({ searchParams }: { searchParams: any }) => {
   const data = await res.json();
   const categories: ICategory[] = data?.data;
 
-  const filteredCategories = categories.filter((category) => {
-    return category?.title?.toLowerCase().includes(search?.toLowerCase());
+  const filteredCategories = categories?.filter((category) => {
+    return category?.title?.toLowerCase()?.includes(search?.toLowerCase());
   });
   return (
     <>

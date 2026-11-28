@@ -209,7 +209,7 @@ const EventOrdersPage = ({
     if (res?.success) {
       setIsExtenstionRequestModalVisible(false);
       handleCancel();
-      form.resetFields();
+      form?.resetFields();
     }
   };
 

@@ -66,8 +66,8 @@ const ConversationChatList = ({
 
     // Find if this conversation already exists
     setChatList((prevChatList: IConversation[]) => {
-      const existingIndex = prevChatList.findIndex(
-        (item) => item.chat._id === chatId
+      const existingIndex = prevChatList?.findIndex(
+        (item) => item?.chat?._id === chatId
       );
 
       if (existingIndex !== -1) {
@@ -75,13 +75,13 @@ const ConversationChatList = ({
         const updated: IConversation = {
           ...prevChatList[existingIndex],
           lastMessage: text,
-          lastMessageSender: sender._id,
+          lastMessageSender: sender?._id,
           lastMessageCreatedAt: messageTime,
           unreadMessageCount:
-            (prevChatList[existingIndex].unreadMessageCount || 0) + unreadIncrement,
+            (prevChatList[existingIndex]?.unreadMessageCount || 0) + unreadIncrement,
         };
 
-        const rest = prevChatList.filter((_, index) => index !== existingIndex);
+        const rest = prevChatList?.filter((_, index) => index !== existingIndex);
         return [updated, ...rest];
       } else {
         // If this is a new conversation
@@ -89,7 +89,7 @@ const ConversationChatList = ({
           chat: {
             _id: chatId,
             users: [sender], // you might need to merge with self if needed
-            createdBy: sender._id,
+            createdBy: sender?._id,
             unreadCounts: unreadIncrement,
             blockedUsers: null,
             createdAt: messageTime,
@@ -98,7 +98,7 @@ const ConversationChatList = ({
           },
           lastMessage: text,
           message: text,
-          lastMessageSender: sender._id,
+          lastMessageSender: sender?._id,
           unreadMessageCount: unreadIncrement,
           lastMessageCreatedAt: messageTime,
         };
@@ -113,8 +113,8 @@ const ConversationChatList = ({
       return;
     }
 
-    if (!socket.connected) {
-      socket.connect();
+    if (!socket?.connected) {
+      socket?.connect();
     }
 
     const onNewMessage = (message: any) => {
@@ -144,16 +144,16 @@ const ConversationChatList = ({
       if (document.visibilityState === "visible") syncWithServer();
     };
 
-    socket.on(`newMessage`, onNewMessage);
-    socket.on("onlineUser", onOnlineUser);
-    socket.on("connect", onConnect);
+    socket?.on(`newMessage`, onNewMessage);
+    socket?.on("onlineUser", onOnlineUser);
+    socket?.on("connect", onConnect);
     document.addEventListener("visibilitychange", onVisible);
 
     // Remove only our own handlers: other components (the navbar badge) listen to the same events.
     return () => {
-      socket.off("onlineUser", onOnlineUser);
-      socket.off("newMessage", onNewMessage);
-      socket.off("connect", onConnect);
+      socket?.off("onlineUser", onOnlineUser);
+      socket?.off("newMessage", onNewMessage);
+      socket?.off("connect", onConnect);
       document.removeEventListener("visibilitychange", onVisible);
       window.clearTimeout(syncTimer.current);
     };
@@ -174,8 +174,8 @@ const ConversationChatList = ({
   useEffect(() => {
     if (!openChatId) return;
     setChatList((prev) =>
-      prev.map((item) =>
-        item.chat._id === openChatId && item.unreadMessageCount > 0
+      prev?.map((item) =>
+        item?.chat?._id === openChatId && item?.unreadMessageCount > 0
           ? { ...item, unreadMessageCount: 0 }
           : item
       )

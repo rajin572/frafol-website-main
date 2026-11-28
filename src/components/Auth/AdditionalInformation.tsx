@@ -58,9 +58,9 @@ const AdditionalInformation = () => {
 
   if (storedInformation) {
     form.setFieldsValue({
-      about: parseData.about,
-      minHourlyRate: parseData.minHourlyRate,
-      maxHourlyRate: parseData.maxHourlyRate,
+      about: parseData?.about,
+      minHourlyRate: parseData?.minHourlyRate,
+      maxHourlyRate: parseData?.maxHourlyRate,
     });
   }
 

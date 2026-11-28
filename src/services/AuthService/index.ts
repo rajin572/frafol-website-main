@@ -24,8 +24,8 @@ export const registerUser = async (
     );
     const result = await res.json();
 
-    if (result.success) {
-      (await cookies()).set("frafolSignUpToken", result.data, {
+    if (result?.success) {
+      (await cookies()).set("frafolSignUpToken", result?.data, {
         path: "/",
         expires: new Date(Date.now() + 1000 * 60 * 60), // 1 hour
       });
@@ -56,7 +56,7 @@ export const registerUserOtp = async (
     );
     const result = await res.json();
 
-    if (result.success) {
+    if (result?.success) {
       (await cookies()).delete("frafolSignUpToken");
     }
 
@@ -173,8 +173,8 @@ export const forgetPassword = async (
     );
     const result = await res.json();
 
-    if (result.success) {
-      (await cookies()).set("frafolForgetToken", result.data?.forgetToken, {
+    if (result?.success) {
+      (await cookies()).set("frafolForgetToken", result?.data?.forgetToken, {
         path: "/",
         expires: new Date(Date.now() + 1000 * 60 * 60), // 1 hour
       });
@@ -206,11 +206,11 @@ export const forgetPasswordOtp = async (
     );
     const result = await res.json();
 
-    if (result.success) {
+    if (result?.success) {
       (await cookies()).delete("frafolForgetToken");
       (await cookies()).set(
         "forgetOtpMatchToken",
-        result.data?.forgetOtpMatchToken,
+        result?.data?.forgetOtpMatchToken,
         {
           path: "/",
           expires: new Date(Date.now() + 1000 * 60 * 60), // 1 hour
@@ -243,7 +243,7 @@ export const changePassword = async (
     );
     const result = await res.json();
 
-    if (result.success) {
+    if (result?.success) {
       (await cookies()).delete("forgetOtpMatchToken");
     }
 
@@ -305,7 +305,7 @@ export const changeUserPassword = async (
     });
     const result = await res.json();
 
-    if (result.success) {
+    if (result?.success) {
       (await cookies()).delete("frafolMainAccessToken");
       (await cookies()).delete("frafolMainRefreshToken");
     }

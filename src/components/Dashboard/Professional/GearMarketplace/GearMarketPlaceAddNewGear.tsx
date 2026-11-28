@@ -47,26 +47,26 @@ const GearMarketPlaceAddNewGear = ({
   const onSubmit = async (values: any) => {
     const formData = new FormData();
     const data = {
-      name: values.name,
-      categoryId: values.categoryId,
-      price: Number(values.price),
-      description: values.description,
-      condition: values.condition,
-      mainPrice: Number(values.mainPrice),
+      name: values?.name,
+      categoryId: values?.categoryId,
+      price: Number(values?.price),
+      description: values?.description,
+      condition: values?.condition,
+      mainPrice: Number(values?.mainPrice),
       shippingCompany: {
-        name: values.shippingCompany,
-        price: Number(values.shippingPrice),
+        name: values?.shippingCompany,
+        price: Number(values?.shippingPrice),
       },
-      vatAmount: values.VATAmount || 0,
-      extraInformation: values.extraInformation || "",
-      totalVatAmount: Number(values.price) * (values.VATAmount / 100),
+      vatAmount: values?.VATAmount || 0,
+      extraInformation: values?.extraInformation || "",
+      totalVatAmount: Number(values?.price) * (values?.VATAmount / 100),
       platformCommission: totalServiceCharge,
     };
 
 
     formData.append("data", JSON.stringify(data));
 
-    if (values.image) {
+    if (values?.image) {
       values?.image?.forEach((file: any) => {
         formData.append("gallery", file?.originFileObj);
       });

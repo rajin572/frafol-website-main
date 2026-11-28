@@ -88,10 +88,10 @@ const ForumCommentsThread = ({
     );
     return [...missingComments, ...comments].map((comment) => {
       const replies = comment.replies || [];
-      const missingReplies = (postedReplies[comment._id] || []).filter(
-        (posted) => !replies.some((reply) => isSameItem(reply, posted))
+      const missingReplies = (postedReplies[comment._id] || [])?.filter(
+        (posted) => !replies?.some((reply) => isSameItem(reply, posted))
       );
-      return missingReplies.length > 0 ? { ...comment, replies: [...replies, ...missingReplies] } : comment;
+      return missingReplies?.length > 0 ? { ...comment, replies: [...replies, ...missingReplies] } : comment;
     });
   }, [comments, postedComments, postedReplies]);
 
@@ -109,7 +109,7 @@ const ForumCommentsThread = ({
       return current.map((comment) => {
         if (comment._id !== action.commentId) return comment;
         const replies = comment.replies || [];
-        if (replies.some((reply) => isSavedCopy(reply, action.reply, action.knownIds))) return comment;
+        if (replies?.some((reply) => isSavedCopy(reply, action.reply, action.knownIds))) return comment;
         return { ...comment, replies: [...replies, action.reply] };
       });
     }
@@ -134,8 +134,8 @@ const ForumCommentsThread = ({
             type: "reply",
             commentId: replyTo,
             reply: { _id: tempId, user: author, text, createdAt, pending: true },
-            knownIds: (mergedComments.find((comment) => comment._id === replyTo)?.replies || []).map(
-              (reply) => reply._id
+            knownIds: (mergedComments.find((comment) => comment._id === replyTo)?.replies || [])?.map(
+              (reply) => reply?._id
             ),
           });
         } else {
@@ -181,9 +181,9 @@ const ForumCommentsThread = ({
 
         // Keep the saved one on screen: the id from the API when it sends one back, our own
         // author / text / date otherwise.
-        const savedId: string = typeof res?.data?._id === "string" ? res.data._id : tempId;
-        const savedText: string = typeof res?.data?.text === "string" ? res.data.text : text;
-        const savedAt: string = typeof res?.data?.createdAt === "string" ? res.data.createdAt : createdAt;
+        const savedId: string = typeof res?.data?._id === "string" ? res.data?._id : tempId;
+        const savedText: string = typeof res?.data?.text === "string" ? res.data?.text : text;
+        const savedAt: string = typeof res?.data?.createdAt === "string" ? res.data?.createdAt : createdAt;
 
         if (replyTo) {
           const reply: ThreadReply = { _id: savedId, user: author, text: savedText, createdAt: savedAt };

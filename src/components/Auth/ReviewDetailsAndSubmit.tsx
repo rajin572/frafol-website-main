@@ -32,67 +32,67 @@ const ReviewDetailsAndSubmit = () => {
     {
       // label: "Name"
       label: "Meno a priezvisko",
-      value: parseData.name || "N/A",
+      value: parseData?.name || "N/A",
     },
     {
       // label: "Email"
       label: "E-mail",
-      value: parseData.email || "N/A",
+      value: parseData?.email || "N/A",
     },
     {
       // label: "Role"
       label: "Rola",
-      value: parseData.role ? roleLabels[parseData.role] ?? parseData.role : "N/A",
+      value: parseData?.role ? roleLabels[parseData?.role] ?? parseData?.role : "N/A",
     },
     {
       // label: "Phone Number"
       label: "Telefónne číslo",
-      value: parseData.phone || "N/A",
+      value: parseData?.phone || "N/A",
     },
     {
       // label: "Date of Birth"
       label: "Dátum narodenia",
-      value: formatDate(parseData.dateOfBirth) || "N/A",
+      value: formatDate(parseData?.dateOfBirth) || "N/A",
     },
     {
       // label: "Address"
       label: "Adresa",
-      value: [parseData.address, parseData.town, parseData.country]
+      value: [parseData?.address, parseData?.town, parseData?.country]
         .filter(Boolean)
-        .join(", ") || "N/A",
+        ?.join(", ") || "N/A",
     },
     {
       // label: "Zip Code"
       label: "PSČ",
-      value: parseData.zipCode || "N/A",
+      value: parseData?.zipCode || "N/A",
     },
     {
       // label: "Town"
       label: "Mesto",
-      value: parseData.town || "N/A",
+      value: parseData?.town || "N/A",
     },
     {
       // label: "Towns I Can Travel To"
       label: "Mestá, do ktorých môžem cestovať",
-      value: Array.isArray(parseData.travelTowns) && parseData.travelTowns.length > 0
-        ? parseData.travelTowns.join(", ")
+      value: Array.isArray(parseData?.travelTowns) && parseData?.travelTowns?.length > 0
+        ? parseData?.travelTowns?.join(", ")
         : "N/A",
     },
     {
       // label: "Country"
       label: "Krajina",
-      value: parseData.country || "N/A",
+      value: parseData?.country || "N/A",
     },
     {
       // label: "About"
       label: "O sebe",
-      value: parseData.about || "N/A",
+      value: parseData?.about || "N/A",
     },
     {
       // label: "Hourly Rate"
       label: "Hodinová sadzba",
-      value: parseData.minHourlyRate && parseData.maxHourlyRate
-        ? `${parseData.minHourlyRate}€ - ${parseData.maxHourlyRate}€`
+      value: parseData?.minHourlyRate && parseData?.maxHourlyRate
+        ? `${parseData?.minHourlyRate}€ - ${parseData?.maxHourlyRate}€`
         : "N/A",
     },
     {
@@ -100,36 +100,36 @@ const ReviewDetailsAndSubmit = () => {
       label: "Kategórie služieb",
       value: (() => {
         if (parseData?.role === "photographer") {
-          return parseData.photographerSpecializations?.join(", ") || "N/A";
+          return parseData?.photographerSpecializations?.join(", ") || "N/A";
         } else if (parseData?.role === "videographer") {
-          return parseData.videographerSpecializations?.join(", ") || "N/A";
+          return parseData?.videographerSpecializations?.join(", ") || "N/A";
         } else if (parseData?.role === "both") {
           return [
-            ...(parseData.photographerSpecializations || []),
-            ...(parseData.videographerSpecializations || []),
+            ...(parseData?.photographerSpecializations || []),
+            ...(parseData?.videographerSpecializations || []),
           ].join(", ") || "N/A";
         }
         return "N/A";
       })(),
     },
     // Company-specific fields (conditionally included)
-    ...(parseData.companyName ? [{
+    ...(parseData?.companyName ? [{
       // label: "Company Name"
       label: "Firemné meno",
-      value: parseData.companyName,
+      value: parseData?.companyName,
     }] : []),
-    ...(parseData.ico ? [{
+    ...(parseData?.ico ? [{
       label: "IČO",
-      value: parseData.ico,
+      value: parseData?.ico,
     }] : []),
-    ...(parseData.dic ? [{
+    ...(parseData?.dic ? [{
       label: "DIČ",
-      value: parseData.dic,
+      value: parseData?.dic,
     }] : []),
-    ...(parseData.ic_dph ? [{
+    ...(parseData?.ic_dph ? [{
       // label: "IČ DPH"
       label: "IČ DPH",
-      value: parseData.ic_dph,
+      value: parseData?.ic_dph,
     }] : []),
   ];
 

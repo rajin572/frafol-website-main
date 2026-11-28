@@ -83,7 +83,7 @@ const ReuseTimePicker = ({
         disabledHours: () => {
           const hours = [];
           for (let i = 0; i < today.hour(); i++) {
-            hours.push(i);
+            hours?.push(i);
           }
           return hours;
         },
@@ -91,7 +91,7 @@ const ReuseTimePicker = ({
           const minutes = [];
           if (selectedHour === today.hour()) {
             for (let i = 0; i < today.minute(); i++) {
-              minutes.push(i);
+              minutes?.push(i);
             }
           }
           return minutes;
@@ -103,7 +103,7 @@ const ReuseTimePicker = ({
             selectedMinute === today.minute()
           ) {
             for (let i = 0; i < today.second(); i++) {
-              seconds.push(i);
+              seconds?.push(i);
             }
           }
           return seconds;

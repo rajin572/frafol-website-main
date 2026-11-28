@@ -67,8 +67,8 @@ const ChangePassword = () => {
 
   const onFinish = async (values: any) => {
     const data = {
-      oldPassword: values.currentPassword,
-      newPassword: values.confirmNewPassword,
+      oldPassword: values?.currentPassword,
+      newPassword: values?.confirmNewPassword,
     };
 
     const res = await tryCatchWrapper(

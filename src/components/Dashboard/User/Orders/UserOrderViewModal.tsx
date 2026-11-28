@@ -48,13 +48,13 @@ const UserOrderViewModal: React.FC<UserOrderViewModalProps> = ({
   const handleDownloadPaymentInvoices = (record: IEventOrder) =>
     downloadInvoices(
       paymentInvoices(buildEventInvoices(record)),
-      `${record.orderId}-faktury-platba.pdf`
+      `${record?.orderId}-faktury-platba.pdf`
     );
 
   const handleDownloadFinalInvoices = (record: IEventOrder) =>
     downloadInvoices(
       finalInvoices(buildEventInvoices(record)),
-      `${record.orderId}-faktury-konecne.pdf`
+      `${record?.orderId}-faktury-konecne.pdf`
     );
 
   return (
@@ -306,7 +306,7 @@ const UserOrderViewModal: React.FC<UserOrderViewModalProps> = ({
               <p className="text-sm sm:text-sm lg:text-base xl:text-lg mt-2">
                 {/* <span className="font-semibold">Amount Without Service Fee:</span> */}
                 <span className="font-semibold">Suma bez servisného poplatku:</span>{" "}
-                <span translate="no">{(currentRecord.totalPrice - serviceFeeAmount).toFixed(2)}€</span>
+                <span translate="no">{(currentRecord?.totalPrice - serviceFeeAmount).toFixed(2)}€</span>
               </p>
             </>
           )}

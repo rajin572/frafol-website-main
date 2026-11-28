@@ -40,14 +40,14 @@ const EditForumModal: React.FC<EditForumModalProps> = ({
     const formData = new FormData();
 
     const data = {
-      title: values.title,
+      title: values?.title,
       text: content,
       // shortText: shortText,
     };
 
     formData.append("data", JSON.stringify(data));
 
-    if (values.image) {
+    if (values?.image) {
       values?.image?.forEach((file: any) => {
         formData.append("images", file?.originFileObj);
       });

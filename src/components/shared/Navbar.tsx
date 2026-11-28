@@ -91,7 +91,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
   // so the server-provided list goes stale. Seed from it, then keep it fresh below.
   useEffect(() => {
     setAllNotifications(notifications);
-    setNotificationCount(notifications.filter((n) => !n.isRead).length);
+    setNotificationCount(notifications?.filter((n) => !n?.isRead)?.length);
   }, [notifications]);
 
   // Reload the latest notifications. `updateCount` also recomputes the unread badge.
@@ -99,7 +99,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
     const fresh = await getMyNotifications();
     if (!fresh) return;
     setAllNotifications(fresh);
-    if (updateCount) setNotificationCount(fresh.filter((n) => !n.isRead).length);
+    if (updateCount) setNotificationCount(fresh?.filter((n) => !n?.isRead)?.length);
   }, []);
 
   // The unread-messages badge. The socket only tells us about messages that arrive while this tab
@@ -197,7 +197,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
         <GoBellFill className="text-secondary-color" />
       </div>
       <div className="flex max-h-[360px] flex-col gap-1 overflow-y-auto p-2">
-        {allNotifications?.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())?.slice(0, 6)?.map((notification: INotification) => (
+        {allNotifications?.sort((a, b) => new Date(b?.createdAt).getTime() - new Date(a?.createdAt).getTime())?.slice(0, 6)?.map((notification: INotification) => (
           <Link
             href={getNotificationRedirectUrl(notification, userData?.role)}
             onClick={() => setNotificationOpen(false)}
@@ -207,7 +207,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
             <div className="flex items-start gap-3">
               {notification?.message?.image ? (
                 <Image
-                  src={getMediaUrl(notification.message.image)}
+                  src={getMediaUrl(notification?.message?.image)}
                   alt="Avatar"
                   width={36}
                   height={36}
@@ -291,21 +291,21 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
   useEffect(() => {
     if (!socket) return;
 
-    if (!socket.connected) {
-      socket.connect();
+    if (!socket?.connected) {
+      socket?.connect();
     }
 
-    socket.on(`notification`, handleNotification);
-    socket.on(`message_count`, handleMessageCount);
-    socket.on(`newMessage`, handleNewMessage);
+    socket?.on(`notification`, handleNotification);
+    socket?.on(`message_count`, handleMessageCount);
+    socket?.on(`newMessage`, handleNewMessage);
     // Once connected (also after a reconnect) load the current count.
-    socket.on(`connect`, handleNewMessage);
+    socket?.on(`connect`, handleNewMessage);
 
     return () => {
-      socket.off(`notification`, handleNotification);
-      socket.off(`message_count`, handleMessageCount);
-      socket.off(`newMessage`, handleNewMessage);
-      socket.off(`connect`, handleNewMessage);
+      socket?.off(`notification`, handleNotification);
+      socket?.off(`message_count`, handleMessageCount);
+      socket?.off(`newMessage`, handleNewMessage);
+      socket?.off(`connect`, handleNewMessage);
     };
   }, [socket, handleNotification, handleMessageCount, handleNewMessage]);
 

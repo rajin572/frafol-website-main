@@ -31,14 +31,14 @@ const ProfessionalReviews = async ({
 
   return (
     <section id="reviews" className="scroll-mt-24">
-      {reviews.length > 0 && <JsonLd data={reviewsSchema(reviews, `/professionals/${professionalUser?._id}`)} />}
+      {reviews?.length > 0 && <JsonLd data={reviewsSchema(reviews, `/professionals/${professionalUser?._id}`)} />}
       <ProfileSectionTitle>Recenzie</ProfileSectionTitle>
       <div className="mt-6">
         <ProfessionalReviewRating professionalUser={professionalUser} />
       </div>
       <ProfessionalReviewsFiltre />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full mt-6">
-        {reviews.map((review, idx) => (
+        {reviews?.map((review, idx) => (
           <ReviewCard key={idx} review={review} />
         ))}
       </div>

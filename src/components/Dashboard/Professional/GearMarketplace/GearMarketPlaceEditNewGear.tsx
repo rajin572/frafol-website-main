@@ -77,24 +77,24 @@ const GearMarketPlaceEditNewGear = ({
     const formData = new FormData();
 
     const data = {
-      name: values.name,
-      categoryId: values.categoryId,
-      price: Number(values.price),
-      mainPrice: Number(values.mainPrice),
-      description: values.description,
-      condition: values.condition,
+      name: values?.name,
+      categoryId: values?.categoryId,
+      price: Number(values?.price),
+      mainPrice: Number(values?.mainPrice),
+      description: values?.description,
+      condition: values?.condition,
       shippingCompany: {
-        name: values.shippingCompany,
-        price: Number(values.shippingPrice),
+        name: values?.shippingCompany,
+        price: Number(values?.shippingPrice),
       },
-      vatAmount: values.VATAmount,
-      extraInformation: values.extraInformation || "",
+      vatAmount: values?.VATAmount,
+      extraInformation: values?.extraInformation || "",
       deleteGallery: deletedImages,
     };
 
     formData.append("data", JSON.stringify(data));
 
-    if (values.image) {
+    if (values?.image) {
       values?.image?.forEach((file: any) => {
         formData.append("gallery", file?.originFileObj);
       });

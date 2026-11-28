@@ -33,13 +33,13 @@ const UserGearViewModal: React.FC<UserGearViewModalProps> = ({
   const handleDownloadPaymentInvoices = (record: IGearOrder) =>
     downloadInvoices(
       paymentInvoices(buildGearInvoices(record)),
-      `${record.orderId}-faktury-platba.pdf`
+      `${record?.orderId}-faktury-platba.pdf`
     );
 
   const handleDownloadFinalInvoices = (record: IGearOrder) =>
     downloadInvoices(
       finalInvoices(buildGearInvoices(record)),
-      `${record.orderId}-faktury-konecne.pdf`
+      `${record?.orderId}-faktury-konecne.pdf`
     );
 
   return (

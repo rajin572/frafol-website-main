@@ -40,7 +40,7 @@ const page = async ({
 
   return (
     <main className="pb-20">
-      {communityPosts.length > 0 && <JsonLd data={forumListSchema("Fórum fotografov a kameramanov", "/forums", communityPosts)} />}
+      {communityPosts?.length > 0 && <JsonLd data={forumListSchema("Fórum fotografov a kameramanov", "/forums", communityPosts)} />}
       {/* title="Community Forum" */}
       {/* description="Connect with other photographers and videographers to discuss gear, techniques, and more." */}
       <BrowseHeader

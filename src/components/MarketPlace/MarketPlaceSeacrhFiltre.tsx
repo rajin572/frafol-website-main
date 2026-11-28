@@ -47,18 +47,18 @@ const MarketPlaceSeacrhFiltre = () => {
 
   const handleFinish = (values: any) => {
     const params = new URLSearchParams(searchParams);
-    if (values.min) {
-      params.set("min", values.min);
+    if (values?.min) {
+      params.set("min", values?.min);
     } else {
       params.delete("min");
     }
-    if (values.max) {
-      params.set("max", values.max);
+    if (values?.max) {
+      params.set("max", values?.max);
     } else {
       params.delete("max");
     }
-    if (values.condition) {
-      params.set("condition", values.condition);
+    if (values?.condition) {
+      params.set("condition", values?.condition);
     } else {
       params.delete("condition");
     }

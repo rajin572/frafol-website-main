@@ -34,8 +34,8 @@ const UserReviewEditModal: React.FC<UserReviewEditModalProps> = ({
 
   const onSubmit = async (values: any) => {
     const data = {
-      rating: values.review,
-      message: values.message,
+      rating: values?.review,
+      message: values?.message,
       isAnonymous: isAnonymous,
     };
 

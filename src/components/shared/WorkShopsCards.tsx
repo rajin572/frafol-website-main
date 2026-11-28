@@ -56,7 +56,7 @@ const WorkShopsCards = ({ data, handleModalOpen }: { data: IWorkshop, handleModa
           {data?.description?.length > 100
             ? (
               <>
-                {data.description.substring(0, 100)}...
+                {data?.description?.substring(0, 100)}...
                 <span className="font-semibold text-secondary-color cursor-pointer hover:underline" onClick={() => handleModalOpen(data)}> Zobraziť viac</span>
               </>
             )

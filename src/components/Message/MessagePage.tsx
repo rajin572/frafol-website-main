@@ -530,7 +530,7 @@ const MessagePage = () => {
       if (
         open &&
         menuRef.current &&
-        !(menuRef.current as HTMLElement).contains(event.target)
+        !(menuRef.current as HTMLElement).contains(event?.target)
       ) {
         setOpen(false);
       }
@@ -547,7 +547,7 @@ const MessagePage = () => {
   };
 
   const handleSearch = (event: any) => {
-    setSearchTerm(event.target.value);
+    setSearchTerm(event?.target?.value);
   };
 
   const filteredConversations = conversations.filter((conversation) =>
@@ -682,32 +682,32 @@ const MessagePage = () => {
                 <Content className="bg-white flex flex-col gap-5 rounded-none relative ">
                   <div className="h-full flex flex-col justify-end">
                     <Card className="!border-0  !pb-14 overflow-y-auto border-none ">
-                      {selectedConversation?.messages.map((msg: any) => (
-                        <div key={msg.id}>
+                      {selectedConversation?.messages?.map((msg: any) => (
+                        <div key={msg?.id}>
                           <p
-                            className={`py-1 px-3 my-2 rounded-md ${msg.sender === "You"
+                            className={`py-1 px-3 my-2 rounded-md ${msg?.sender === "You"
                               ? "w-fit ml-auto text-right  text-white bg-secondary-color"
                               : "w-fit text-left text-base-color bg-[#F1F1F1]"
                               }`}
                           >
-                            {msg.text}
+                            {msg?.text}
                           </p>
                           <div
-                            className={`flex items-center gap-2 w-full ${msg.sender === "You"
+                            className={`flex items-center gap-2 w-full ${msg?.sender === "You"
                               ? "justify-end"
                               : "justify-start"
                               }`}
                           >
                             <p
-                              className={`font-bold text-sm ${msg.sender === "You"
+                              className={`font-bold text-sm ${msg?.sender === "You"
                                 ? "text-right"
                                 : "text-left"
                                 }`}
                             >
-                              {msg.sender}
+                              {msg?.sender}
                             </p>
                             <p
-                              className={`font-bold text-sm text-secondary-color ${msg.sender === "You"
+                              className={`font-bold text-sm text-secondary-color ${msg?.sender === "You"
                                 ? "text-right"
                                 : "text-left"
                                 }`}

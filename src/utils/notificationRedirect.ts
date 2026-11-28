@@ -83,7 +83,7 @@ const findPostId = (notification: any): string | undefined => {
     if (!place || typeof place !== "object") continue;
     for (const key of POST_ID_KEYS) {
       const value = place[key];
-      const id = typeof value === "object" && value ? value._id : value;
+      const id = typeof value === "object" && value ? value?._id : value;
       if (typeof id === "string" && /^[a-f0-9]{24}$/i.test(id)) return id;
     }
   }

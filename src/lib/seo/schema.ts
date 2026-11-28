@@ -10,7 +10,7 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const clean = <T extends Schema>(schema: T): T =>
   Object.fromEntries(
-    Object.entries(schema).filter(([, value]) => value !== undefined && value !== null && value !== "" && !(Array.isArray(value) && value.length === 0))
+    Object.entries(schema).filter(([, value]) => value !== undefined && value !== null && value !== "" && !(Array.isArray(value) && value?.length === 0))
   ) as T;
 
 const media = (path?: string | null) => {
@@ -152,7 +152,7 @@ export const professionalSchema = (user: IProfessionalUser, path: string, descri
     image: media(user?.profileImage) ?? media(user?.bannerImages?.[0]),
     priceRange: min > 0 && max > 0 ? `${min} € – ${max} €` : undefined,
     address: user?.town
-      ? clean({ "@type": "PostalAddress", addressLocality: user.town, postalCode: user?.zipCode, addressCountry: "SK" })
+      ? clean({ "@type": "PostalAddress", addressLocality: user?.town, postalCode: user?.zipCode, addressCountry: "SK" })
       : undefined,
     areaServed: { "@type": "Country", name: "Slovensko" },
     employee: clean({ "@type": "Person", name, jobTitle: job, image: media(user?.profileImage) }),
@@ -161,13 +161,13 @@ export const professionalSchema = (user: IProfessionalUser, path: string, descri
         ? { "@type": "AggregateRating", ratingValue: Number(rating.toFixed(1)), reviewCount: reviews, bestRating: 5, worstRating: 1 }
         : undefined,
     makesOffer: (user?.package || [])
-      .filter((item) => item?.title && Number(item?.price) > 0)
-      .slice(0, 10)
-      .map((item) =>
+      ?.filter((item) => item?.title && Number(item?.price) > 0)
+      ?.slice(0, 10)
+      ?.map((item) =>
         clean({
           "@type": "Offer",
-          name: item.title,
-          price: Number(item.price),
+          name: item?.title,
+          price: Number(item?.price),
           priceCurrency: "EUR",
         })
       ),
@@ -251,7 +251,7 @@ export const workshopEventSchema = (workshop: IWorkshop): Schema => {
     location: online
       ? { "@type": "VirtualLocation", url: absoluteUrl("/workshops") }
       : workshop?.location
-        ? { "@type": "Place", name: workshop.location, address: workshop.location }
+        ? { "@type": "Place", name: workshop?.location, address: workshop?.location }
         : undefined,
     organizer: instructor ? { "@type": "Person", name: instructor } : undefined,
     performer: instructor ? { "@type": "Person", name: instructor } : undefined,
@@ -271,7 +271,7 @@ export const workshopEventSchema = (workshop: IWorkshop): Schema => {
 export const workshopListSchema = (workshops: IWorkshop[]): Schema => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
-  itemListElement: workshops.map((workshop, index) => ({
+  itemListElement: workshops?.map((workshop, index) => ({
     "@type": "ListItem",
     position: index + 1,
     item: workshopEventSchema(workshop),
@@ -298,7 +298,7 @@ const professionalListEntry = (item: IProfessional): Schema => {
     url: absoluteUrl(`/professionals/${item?._id}`),
     image: media(item?.profileImage),
     priceRange: min > 0 && max > 0 ? `${min} € – ${max} €` : undefined,
-    address: item?.town ? { "@type": "PostalAddress", addressLocality: item.town, addressCountry: "SK" } : undefined,
+    address: item?.town ? { "@type": "PostalAddress", addressLocality: item?.town, addressCountry: "SK" } : undefined,
     aggregateRating:
       reviews > 0 && rating > 0
         ? { "@type": "AggregateRating", ratingValue: Number(rating.toFixed(1)), reviewCount: reviews, bestRating: 5, worstRating: 1 }
@@ -317,20 +317,20 @@ const listOf = (name: string, path: string, items: Schema[], key = "list"): Sche
 });
 
 export const professionalListSchema = (name: string, path: string, items: IProfessional[] = [], key?: string): Schema =>
-  listOf(name, path, items.filter((item) => item?._id).map(professionalListEntry), key);
+  listOf(name, path, items?.filter((item) => item?._id)?.map(professionalListEntry), key);
 
 export const productListSchema = (name: string, path: string, items: IGear[] = []): Schema =>
   listOf(
     name,
     path,
     items
-      .filter((item) => item?._id)
-      .map((gear) => {
+      ?.filter((item) => item?._id)
+      ?.map((gear) => {
         const price = Number(gear?.mainPrice ?? gear?.price ?? 0);
         return clean({
           "@type": "Product",
           name: gear?.name,
-          url: absoluteUrl(`/marketplace/${gear._id}`),
+          url: absoluteUrl(`/marketplace/${gear?._id}`),
           image: media(gear?.gallery?.[0]),
           category: gear?.categoryId?.title,
           offers: clean({
@@ -349,12 +349,12 @@ export const forumListSchema = (name: string, path: string, items: ICommunityPos
     name,
     path,
     items
-      .filter((item) => item?._id)
-      .map((post) =>
+      ?.filter((item) => item?._id)
+      ?.map((post) =>
         clean({
           "@type": "DiscussionForumPosting",
           headline: post?.title,
-          url: absoluteUrl(`/forums/${post._id}`),
+          url: absoluteUrl(`/forums/${post?._id}`),
           datePublished: post?.createdAt,
           author: { "@type": "Person", name: fullName(post?.authorId) || SITE_NAME },
         })
@@ -364,14 +364,14 @@ export const forumListSchema = (name: string, path: string, items: ICommunityPos
 // Client reviews on a creator profile, attached to the profile's ProfessionalService.
 export const reviewsSchema = (reviews: IReview[], path: string): Schema[] =>
   reviews
-    .filter((review) => Number(review?.rating) > 0)
-    .slice(0, 20)
-    .map((review) =>
+    ?.filter((review) => Number(review?.rating) > 0)
+    ?.slice(0, 20)
+    ?.map((review) =>
       clean({
         "@context": "https://schema.org",
         "@type": "Review",
         itemReviewed: { "@id": `${absoluteUrl(path)}#service` },
-        reviewRating: { "@type": "Rating", ratingValue: Number(review.rating), bestRating: 5, worstRating: 1 },
+        reviewRating: { "@type": "Rating", ratingValue: Number(review?.rating), bestRating: 5, worstRating: 1 },
         reviewBody: toPlainText(review?.message, 1000) || undefined,
         datePublished: review?.createdAt,
         author: { "@type": "Person", name: review?.isAnonymous ? "Anonym" : review?.userId?.name || "Klient" },

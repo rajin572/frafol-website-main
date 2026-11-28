@@ -11,7 +11,7 @@ const UpcomingEventSection = async () => {
   });
 
   const upcomingEventData = await res.json();
-  const upcomingEvents = upcomingEventData.data;
+  const upcomingEvents = upcomingEventData?.data;
 
   return (
     <div>

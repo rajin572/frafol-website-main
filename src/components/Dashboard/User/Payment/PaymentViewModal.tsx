@@ -69,7 +69,7 @@ const PaymenViewModal: React.FC<PaymenViewModalProps> = ({
               {/* <span className="text-secondary-color">Amount:</span> */}
               <span className="text-secondary-color">Suma:</span>
               <span className="text-success">
-                {currentRecord?.amount ? `${currentRecord.amount?.toFixed(2)}€` : "--"}
+                {currentRecord?.amount ? `${currentRecord?.amount?.toFixed(2)}€` : "--"}
               </span>
             </div>
           </div>

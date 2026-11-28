@@ -121,22 +121,22 @@ const LegalInvoiceDetails = ({ townData }: { townData: ITown[] }) => {
 
   const allTownValues = townData?.map((t) => t.name) ?? [];
   const [selectedTravelTowns, setSelectedTravelTowns] = useState<string[]>(
-    parseData.travelTowns ?? []
+    parseData?.travelTowns ?? []
   );
 
   useEffect(() => {
     form.setFieldsValue({
-      companyName: parseData.companyName,
-      phone: parseData.phone,
-      ico: parseData.ico || "",
-      dic: parseData.dic,
-      ic_dph: parseData.ic_dph,
-      address: parseData.address,
-      zipCode: parseData.zipCode,
-      town: parseData.town,
-      country: parseData.country,
-      dateOfBirth: dayjs(parseData.dateOfBirth),
-      travelTowns: parseData.travelTowns ?? [],
+      companyName: parseData?.companyName,
+      phone: parseData?.phone,
+      ico: parseData?.ico || "",
+      dic: parseData?.dic,
+      ic_dph: parseData?.ic_dph,
+      address: parseData?.address,
+      zipCode: parseData?.zipCode,
+      town: parseData?.town,
+      country: parseData?.country,
+      dateOfBirth: dayjs(parseData?.dateOfBirth),
+      travelTowns: parseData?.travelTowns ?? [],
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

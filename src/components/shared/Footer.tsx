@@ -51,7 +51,7 @@ export default function Footer() {
   const submit = async (values: any) => {
     const res = await tryCatchWrapper(
       subscribe,
-      { body: { email: values.email } },
+      { body: { email: values?.email } },
       {
         toastLoadingMessage: "Chvíľu počkajte...",
         toastSuccessMessage: "Úspešne ste sa prihlásili na odber!",

@@ -50,7 +50,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className="flex grow flex-col p-4">
           {product?.categoryId?.title && (
             <p className="text-sm text-base-color/55">
-              {product.categoryId.title}
+              {product?.categoryId?.title}
             </p>
           )}
           <p className="mt-0.5 text-lg font-bold text-base-color line-clamp-1">{product?.name}</p>

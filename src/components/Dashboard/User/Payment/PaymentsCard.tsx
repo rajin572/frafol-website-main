@@ -16,32 +16,32 @@ const PaymentsCard = ({
     <div className="p-4 rounded-md border border-[#E1E1E1] shadow-xs hover:shadow-md transition-all duration-200">
       <div>
         <h3 className="text-sm sm:text-base lg:text-lg xl:text-xl font-bold text-secondary-color mb-1">
-          {data?.paymentType === "subscription" ? "Subscription" : data.paymentType === "event"
-            ? data.eventOrderId?.title
-              ? data.eventOrderId?.title
+          {data?.paymentType === "subscription" ? "Subscription" : data?.paymentType === "event"
+            ? data?.eventOrderId?.title
+              ? data?.eventOrderId?.title
               : data?.eventOrderId?.packageId?.title || "Podujatie"
-            : data.paymentType === "gear"
+            : data?.paymentType === "gear"
               ? data?.gearOrderIds?.map((gear) => gear?.gearMarketplaceId?.name)?.join(", ")
-              : data.paymentType === "workshop"
-                ? data.workshopId?.title || "Kurz"
+              : data?.paymentType === "workshop"
+                ? data?.workshopId?.title || "Kurz"
                 : ""}
         </h3>
 
         {/* User or Seller Info */}
-        {data.paymentType === "event" && data.userId && (
+        {data?.paymentType === "event" && data?.userId && (
           <p className="text-sm sm:text-sm lg:text-base text-gray-700">
             {/* User: */}
-            Používateľ: {data.userId.name}
+            Používateľ: {data?.userId?.name}
           </p>
         )}
 
-        {data.paymentType === "gear" && data?.gearOrderIds?.length > 0 && (
+        {data?.paymentType === "gear" && data?.gearOrderIds?.length > 0 && (
           <div className="text-sm sm:text-sm lg:text-base text-gray-700">
-            {data.gearOrderIds.map((gear) => (
-              <div key={gear._id} className="mb-1">
+            {data?.gearOrderIds?.map((gear) => (
+              <div key={gear?._id} className="mb-1">
                 <p>
                   <span className="font-bold">
-                    {gear.gearMarketplaceId.name}
+                    {gear?.gearMarketplaceId?.name}
                   </span>{" "}
                 </p>
                 <p className="text-gray-500 text-sm">
@@ -59,10 +59,10 @@ const PaymentsCard = ({
           </div>
         )}
 
-        {data.paymentType === "workshop" && data.workshopId && (
+        {data?.paymentType === "workshop" && data?.workshopId && (
           <p className="text-sm sm:text-sm lg:text-base text-gray-700">
             {/* Workshop: */}
-            Kurz: {data.workshopId.title}
+            Kurz: {data?.workshopId?.title}
           </p>
         )}
 
@@ -73,7 +73,7 @@ const PaymentsCard = ({
 
         <div className="flex items-center justify-between">
           <p className="text-sm sm:text-base lg:text-lg xl:text-xl font-bold text-secondary-color mt-1">
-            {data.amount?.toFixed(2)}€
+            {data?.amount?.toFixed(2)}€
           </p>
 
           <button

@@ -91,7 +91,7 @@ const ConversationMessageCard = ({
                   className={`py-1.5 px-3 mt-0.5 rounded-lg ${
                     isMyMessage
                       ? `w-fit ml-auto text-right text-white ${
-                          isUrl(msg.text)
+                          isUrl(msg?.text)
                             ? "bg-secondary-color/20"
                             : "bg-secondary-color"
                         }`
@@ -100,14 +100,14 @@ const ConversationMessageCard = ({
                       : "w-fit text-left text-base-color bg-[#F1F1F1]"
                   }`}
                 >
-                  {isUrl(msg.text) ? (
+                  {isUrl(msg?.text) ? (
                     <Link
-                      href={msg.text}
+                      href={msg?.text}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline text-secondary-color!"
                     >
-                      {msg.text}
+                      {msg?.text}
                     </Link>
                   ) : (
                     msg?.text

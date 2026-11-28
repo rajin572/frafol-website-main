@@ -58,7 +58,7 @@ const page = async ({
 
   return (
     <main>
-      {workshops.length > 0 && <JsonLd data={workshopListSchema(workshops)} />}
+      {workshops?.length > 0 && <JsonLd data={workshopListSchema(workshops)} />}
       {/* title="Photography & Videography Workshops" */}
       {/* description="Learn new skills and techniques from industry professionals." */}
       <BrowseHeader

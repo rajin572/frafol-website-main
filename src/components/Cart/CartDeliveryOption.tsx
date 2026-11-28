@@ -157,7 +157,7 @@ const CartDeliveryOption = ({
 
   const handleSubmit = async (value: any) => {
     const data = {
-      gearMarketPlaceIds: cartProducts.map((product: IGear) => product._id),
+      gearMarketPlaceIds: cartProducts?.map((product: IGear) => product?._id),
       ...value,
       loginAsCompany,
     };

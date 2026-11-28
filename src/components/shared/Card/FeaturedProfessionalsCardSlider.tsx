@@ -63,27 +63,27 @@ const FeaturedProfessionalsCardSlider = ({
     // ✅ CORRECTED GALLERY LOGIC WITH PROPER PRIORITY
     const gallery = [
         // Priority 1: introVideo (if available)
-        ...(item?.introVideo && item.introVideo.length > 0
-            ? [{ type: "video", src: item.introVideo, alt: "Intro Video" }]
+        ...(item?.introVideo && item?.introVideo?.length > 0
+            ? [{ type: "video", src: item?.introVideo, alt: "Intro Video" }]
             : []),
 
         // Priority 2: bannerImages (show with introVideo OR alone if no introVideo)
-        ...(item?.bannerImages && item.bannerImages.length > 0
-            ? item.bannerImages.map((img) => ({ type: "image", src: img, alt: "Banner" }))
+        ...(item?.bannerImages && item?.bannerImages?.length > 0
+            ? item?.bannerImages?.map((img) => ({ type: "image", src: img, alt: "Banner" }))
             : []),
     ];
 
     // Priority 3: If no introVideo and no bannerImages, use gallery images
     const galleryImages =
-        (item?.introVideo || (item?.bannerImages && item.bannerImages.length > 0))
+        (item?.introVideo || (item?.bannerImages && item?.bannerImages?.length > 0))
             ? []
-            : (item?.gallery && item.gallery.length > 0
-                ? item.gallery
-                    .filter((file: string) =>
+            : (item?.gallery && item?.gallery?.length > 0
+                ? item?.gallery
+                    ?.filter((file: string) =>
                         /\.(jpg|jpeg|png|webp|gif)$/i.test(file)
                     ) // ✅ only images
-                    .slice(0, 3)
-                    .map((img: string) => ({
+                    ?.slice(0, 3)
+                    ?.map((img: string) => ({
                         type: "image",
                         src: img,
                         alt: "Gallery",
@@ -99,8 +99,8 @@ const FeaturedProfessionalsCardSlider = ({
     const displayGallery =
         finalGallery.length > 0
             ? finalGallery
-            : (item?.profileImage && item.profileImage.length > 0
-                ? [{ type: "image", src: item.profileImage, alt: "Profile" }]
+            : (item?.profileImage && item?.profileImage?.length > 0
+                ? [{ type: "image", src: item?.profileImage, alt: "Profile" }]
                 : [{ type: "image", src: AllImages.dummyProfile, alt: "Profilová fotografia" }]);
 
     const currentMedia = displayGallery[currentIndex];

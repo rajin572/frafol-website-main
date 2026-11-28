@@ -28,31 +28,31 @@ const WorkshopEarningTable = ({
       /* title: "Client", */
       title: "Meno klienta",
       key: "client",
-      render: (_: any, record: any) => <span className="font-medium">{record.clientId?.name || "—"}</span>,
+      render: (_: any, record: any) => <span className="font-medium">{record?.clientId?.name || "—"}</span>,
     },
     {
       title: "Kurz",
       key: "workshop",
-      render: (_: any, record: any) => record.workshopId?.title || "—",
+      render: (_: any, record: any) => record?.workshopId?.title || "—",
     },
     {
       title: "Dátum kurzu",
       key: "workshopDate",
-      render: (_: any, record: any) => formatDate(record.workshopId?.date),
+      render: (_: any, record: any) => formatDate(record?.workshopId?.date),
     },
     {
       title: "Čistý zárobok",
       key: "netAmount",
       render: (_: any, record: any) => (
-        <span className="text-green-600 font-semibold">{record.netAmount?.toFixed(2)}€</span>
+        <span className="text-green-600 font-semibold">{record?.netAmount?.toFixed(2)}€</span>
       ),
     },
     {
       title: "Vyplatené administrátorom",
       key: "instructorPaid",
       render: (_: any, record: any) => (
-        <Tag color={record.instructorPayment?.status === "received" ? "green" : "orange"}>
-          {record.instructorPayment?.status === "received" ? "Vyplatené" : "Čakajúce"}
+        <Tag color={record?.instructorPayment?.status === "received" ? "green" : "orange"}>
+          {record?.instructorPayment?.status === "received" ? "Vyplatené" : "Čakajúce"}
         </Tag>
       ),
       align: "center",

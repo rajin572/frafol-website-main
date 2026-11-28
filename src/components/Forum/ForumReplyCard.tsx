@@ -32,7 +32,7 @@ const ForumReplyCard = ({ item, canReply = true }: { item: ThreadComment; canRep
   const [isReplyVisible, setIsReplyVisible] = React.useState(false);
 
   // A reply that was just written is shown straight away, so open the replies for it.
-  const hasPendingReply = item?.replies?.some((reply) => reply.pending) ?? false;
+  const hasPendingReply = item?.replies?.some((reply) => reply?.pending) ?? false;
   useEffect(() => {
     if (hasPendingReply) setIsReplyVisible(true);
   }, [hasPendingReply]);
@@ -138,7 +138,7 @@ const ForumReplyCard = ({ item, canReply = true }: { item: ThreadComment; canRep
                   className="size-8 sm:size-9 shrink-0 object-cover rounded-full"
                 />
                 <div className="min-w-0">
-                <div className={`w-fit max-w-full min-w-0 rounded-2xl rounded-tl-md bg-background-color/40 px-4 py-2.5 transition-opacity ${reply.pending ? "opacity-60" : ""}`}>
+                <div className={`w-fit max-w-full min-w-0 rounded-2xl rounded-tl-md bg-background-color/40 px-4 py-2.5 transition-opacity ${reply?.pending ? "opacity-60" : ""}`}>
                   <div className="flex flex-wrap items-baseline gap-x-2">
                     {
                       item?.user?.role === "photographer" || item?.user?.role === "both" || item?.user?.role === "videographer" ? (
@@ -156,7 +156,7 @@ const ForumReplyCard = ({ item, canReply = true }: { item: ThreadComment; canRep
                   </div>
                   <ExpandableText text={reply?.text} maxChars={COMMENT_PREVIEW_CHARS} className="mt-1 text-sm sm:text-base leading-relaxed text-base-color/85 whitespace-pre-line" />
                 </div>
-                {reply.pending && <div className="mt-1.5 pl-1"><SendingLabel /></div>}
+                {reply?.pending && <div className="mt-1.5 pl-1"><SendingLabel /></div>}
                 </div>
               </div>
             ))

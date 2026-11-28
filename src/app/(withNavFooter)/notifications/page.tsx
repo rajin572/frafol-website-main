@@ -54,7 +54,7 @@ const Notifications = async ({
                                     {/* Icon or Profile Image */}
                                     {notification?.message?.image ? (
                                         <Image
-                                            src={getMediaUrl(notification.message.image)}
+                                            src={getMediaUrl(notification?.message?.image)}
                                             alt="Profilová fotografia"
                                             width={44}
                                             height={44}

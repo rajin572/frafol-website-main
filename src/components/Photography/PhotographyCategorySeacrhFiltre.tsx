@@ -55,13 +55,13 @@ const PhotographyCategorySeacrhFiltre = ({ townData, className }: { townData: IT
 
   const handleFinish = (values: any) => {
     const params = new URLSearchParams(searchParams);
-    if (values.min) {
-      params.set("min", values.min);
+    if (values?.min) {
+      params.set("min", values?.min);
     } else {
       params.delete("min");
     }
-    if (values.max) {
-      params.set("max", values.max);
+    if (values?.max) {
+      params.set("max", values?.max);
     } else {
       params.delete("max");
     }
@@ -71,7 +71,7 @@ const PhotographyCategorySeacrhFiltre = ({ townData, className }: { townData: IT
       params.delete("availity");
     }
     if (values?.towns?.length > 0) {
-      params.set("towns", values.towns.join(","));
+      params.set("towns", values?.towns?.join(","));
     } else {
       params.delete("towns");
     }

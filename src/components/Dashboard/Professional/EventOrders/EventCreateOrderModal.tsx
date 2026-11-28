@@ -62,12 +62,12 @@ const EventCreateOrderModal = ({
 
     // Prepare the data object
     const data = {
-      price: Number(values.price),
-      vatAmount: Number(values.vatAmount),
+      price: Number(values?.price),
+      vatAmount: Number(values?.vatAmount),
       priceWithServiceFee: Number(priceWithServiceCharge),
-      totalPrice: Number(values.totalPrice),
+      totalPrice: Number(values?.totalPrice),
       deliveryDate: formattedDate,
-      description: values.description,
+      description: values?.description,
     };
 
     // Try catching API call and handling errors

@@ -63,8 +63,8 @@ const ProfessionalEditPackageModal = ({
 
   React.useEffect(() => {
     if (currentRecord) {
-      const durationUnit = currentRecord?.duration.split(" ")[0];
-      const durationType = currentRecord?.duration.split(" ")[1];
+      const durationUnit = currentRecord?.duration?.split(" ")[0];
+      const durationType = currentRecord?.duration?.split(" ")[1];
       form.setFieldsValue({
         title: currentRecord?.title,
         description: currentRecord?.description,
@@ -99,14 +99,14 @@ const ProfessionalEditPackageModal = ({
     const formData = new FormData();
 
     const data = {
-      title: values.title,
-      description: values.description,
-      price: Number(values.price),
+      title: values?.title,
+      description: values?.description,
+      price: Number(values?.price),
       mainPrice: Number(values?.mainPrice),
-      category: values.category,
-      vatAmount: Number(values.vatAmount) || 0,
-      deliveryTime: Number(values.deliveryTime),
-      duration: `${Number(values.durationUnit)} ${values.durationType}`,
+      category: values?.category,
+      vatAmount: Number(values?.vatAmount) || 0,
+      deliveryTime: Number(values?.deliveryTime),
+      duration: `${Number(values?.durationUnit)} ${values?.durationType}`,
     };
 
     formData.append("data", JSON.stringify(data));

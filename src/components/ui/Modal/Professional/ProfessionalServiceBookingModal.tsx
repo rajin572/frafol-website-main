@@ -59,23 +59,23 @@ const ProfessionalServiceBookingModal: React.FC<
     const data = {
       orderType: "direct",
       packageId: packageData?._id,
-      location: values.location,
-      time: values.time,
-      date: values.date,
+      location: values?.location,
+      time: values?.time,
+      date: values?.date,
 
       isRegisterAsCompany: type === "company" ? true : false,
-      name: values.name,
+      name: values?.name,
       // sureName: values.sureName,
-      streetAddress: values.streetAddress,
-      town: values.town,
-      zipCode: values.zipCode,
-      country: values.country,
+      streetAddress: values?.streetAddress,
+      town: values?.town,
+      zipCode: values?.zipCode,
+      country: values?.country,
 
-      companyName: values.companyName,
+      companyName: values?.companyName,
 
-      ICO: values.ico,
-      DIC: values.dic,
-      IC_DPH: values.ic_dph || "",
+      ICO: values?.ico,
+      DIC: values?.dic,
+      IC_DPH: values?.ic_dph || "",
     };
     const res = await tryCatchWrapper(
       createEventOrder,
@@ -195,8 +195,8 @@ const ProfessionalServiceBookingModal: React.FC<
             form={form}
             handleFinish={onSubmit}
             onValuesChange={(changedValues) => {
-              if (changedValues.date) {
-                setSelectedDate(changedValues.date);
+              if (changedValues?.date) {
+                setSelectedDate(changedValues?.date);
                 form.setFieldsValue({ time: null }); // Reset time when date changes
               }
             }}

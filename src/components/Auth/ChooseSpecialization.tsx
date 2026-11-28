@@ -10,11 +10,11 @@ const ChooseSpecialization = ({ categories }: { categories: ICategory[] }) => {
   const specializationOptions = {
     photography:
       categories?.[0]?.type === "photoGraphy"
-        ? categories.map((cat) => cat.title)
+        ? categories?.map((cat) => cat?.title)
         : [],
     videography:
       categories?.[0]?.type === "videoGraphy"
-        ? categories.map((cat) => cat.title)
+        ? categories?.map((cat) => cat?.title)
         : [],
   };
 
@@ -74,12 +74,12 @@ const ChooseSpecialization = ({ categories }: { categories: ICategory[] }) => {
 
   const handleSubmit = () => {
     const updatedInformation =
-      parseData.role === "photographer"
+      parseData?.role === "photographer"
         ? {
           photographerSpecializations: selectedPhotographySpecializations,
           videographerSpecializations: [],
         }
-        : parseData.role === "videographer"
+        : parseData?.role === "videographer"
           ? {
             photographerSpecializations: [],
             videographerSpecializations: selectedVideographySpecializations,
@@ -99,8 +99,8 @@ const ChooseSpecialization = ({ categories }: { categories: ICategory[] }) => {
     router.push("/sign-up/professional/additional-information");
   };
 
-  const isPhotographyDisabled = parseData.role === "videographer";
-  const isVideographyDisabled = parseData.role === "photographer";
+  const isPhotographyDisabled = parseData?.role === "videographer";
+  const isVideographyDisabled = parseData?.role === "photographer";
 
   return (
     <div className="flex flex-col justify-center gap-3 h-full w-full sm:w-3/4 mx-auto">

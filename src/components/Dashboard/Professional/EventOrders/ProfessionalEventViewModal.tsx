@@ -79,13 +79,13 @@ const ProfessionalEventViewModal: React.FC<ProfessionalEventViewModalProps> = ({
   const handlePaymentInvoiceDownload = (record: IEventOrder) =>
     downloadInvoices(
       creatorPaymentInvoice(buildEventInvoices(record)),
-      `${record.orderId}-faktura-platba.pdf`
+      `${record?.orderId}-faktura-platba.pdf`
     );
 
   const handleFinalInvoiceDownload = (record: IEventOrder) =>
     downloadInvoices(
       creatorFinalInvoice(buildEventInvoices(record)),
-      `${record.orderId}-faktura-konecna.pdf`
+      `${record?.orderId}-faktura-konecna.pdf`
     );
 
 

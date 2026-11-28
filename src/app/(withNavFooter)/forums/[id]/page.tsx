@@ -36,11 +36,11 @@ export async function generateMetadata({
   if (post?.title) {
     const image = getMediaUrl(post?.images?.[0]);
     return pageMetadata({
-      title: `${post.title} – Fórum | Frafol`,
-      description: toPlainText(post?.text, 160) || `${post.title} – diskusia na fóre fotografov a kameramanov Frafol.`,
+      title: `${post?.title} – Fórum | Frafol`,
+      description: toPlainText(post?.text, 160) || `${post?.title} – diskusia na fóre fotografov a kameramanov Frafol.`,
       path: `/forums/${id}`,
       type: "article",
-      images: image ? [{ url: image, alt: post.title }] : undefined,
+      images: image ? [{ url: image, alt: post?.title }] : undefined,
     });
   }
   return { title: "Fórum fotografov a kameramanov | Frafol", alternates: { canonical: `/forums/${id}` } };
@@ -74,7 +74,7 @@ const page = async ({
             breadcrumbSchema([
               { name: "Domov", path: "/" },
               { name: "Fórum", path: "/forums" },
-              { name: communityPosts.title, path: `/forums/${id}` },
+              { name: communityPosts?.title, path: `/forums/${id}` },
             ]),
           ]}
         />

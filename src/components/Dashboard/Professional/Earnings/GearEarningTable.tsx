@@ -29,21 +29,21 @@ const GearEarningTable = ({
       title: "Meno klienta",
       key: "client",
       render: (_: any, record: any) => (
-        <span className="font-medium">{record.clientId?.name || record.name || "—"}</span>
+        <span className="font-medium">{record?.clientId?.name || record?.name || "—"}</span>
       ),
     },
     {
       title: "Príslušenstvo",
       key: "gear",
-      render: (_: any, record: any) => record.gearMarketplaceId?.name || "—",
+      render: (_: any, record: any) => record?.gearMarketplaceId?.name || "—",
     },
     {
       title: "Čistý zárobok",
       key: "netAmount",
       render: (_: any, record: any) => {
-        const gear = record.gearMarketplaceId;
+        const gear = record?.gearMarketplaceId;
         const shippingPrice = gear?.shippingCompany?.price || 0;
-        const net = gear ? gear.mainPrice - gear.platformCommission + shippingPrice : 0;
+        const net = gear ? gear?.mainPrice - gear?.platformCommission + shippingPrice : 0;
         return <span className="text-green-600 font-semibold">{net?.toFixed(2)}€</span>;
       },
     },
@@ -51,8 +51,8 @@ const GearEarningTable = ({
       title: "Vyplatené administrátorom",
       key: "adminPaid",
       render: (_: any, record: any) => (
-        <Tag color={record.adminPaid ? "green" : ""}>
-          {record.adminPaid ? "Vyplatené" : "Čakajúce"}
+        <Tag color={record?.adminPaid ? "green" : ""}>
+          {record?.adminPaid ? "Vyplatené" : "Čakajúce"}
         </Tag>
       ),
       align: "center",
@@ -61,7 +61,7 @@ const GearEarningTable = ({
       /* title: "Date", */
       title: "Dátum",
       key: "date",
-      render: (_: any, record: any) => formatDate(record.createdAt),
+      render: (_: any, record: any) => formatDate(record?.createdAt),
     },
     {
       /* title: "Action", */

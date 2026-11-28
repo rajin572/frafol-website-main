@@ -23,7 +23,7 @@ const ProfessionalOverviewCards = async () => {
   const overviewData = await overviewRes.json();
 
 
-  const overview = overviewData.data;
+  const overview = overviewData?.data;
   console.log(overview)
   const countData = [
     {

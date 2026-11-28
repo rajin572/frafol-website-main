@@ -38,7 +38,7 @@ const CartSection = ({ myData }: { myData: IProfile }) => {
               </div>
             </div>
             <div className="flex flex-col divide-y divide-base-color/10">
-              {cartProducts.map((product: any, index: number) => (
+              {cartProducts?.map((product: any, index: number) => (
                 <CartCard key={index} product={product} />
               ))}
             </div>

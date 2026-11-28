@@ -19,7 +19,7 @@ const ForumAllComents = async ({ id, page }: { id: string; page: number }) => {
   // HTML already shows the right thing (reading the cookie in the browser would differ from it).
   const canComment = !!(await getAuthToken());
 
-  const allComments: ICommunityComment[] = Array.isArray(data?.data) ? data.data : [];
+  const allComments: ICommunityComment[] = Array.isArray(data?.data) ? data?.data : [];
 
   // Newest first: the comment box is above the list, so a new comment appears right under it
   // (the API returns them oldest first, which put a new comment at the end of the last page).
@@ -27,7 +27,7 @@ const ForumAllComents = async ({ id, page }: { id: string; page: number }) => {
     (a, b) => new Date(b?.createdAt).getTime() - new Date(a?.createdAt).getTime()
   );
 
-  const paginatedData = newestFirst.slice((page - 1) * limit, page * limit);
+  const paginatedData = newestFirst?.slice((page - 1) * limit, page * limit);
 
   return (
     <section className="mt-10 rounded-2xl border border-base-color/10 bg-white flex flex-col p-6 sm:p-8 items-start">
@@ -39,7 +39,7 @@ const ForumAllComents = async ({ id, page }: { id: string; page: number }) => {
         id={id}
         comments={paginatedData}
         canComment={canComment}
-        totalComments={allComments.length}
+        totalComments={allComments?.length}
         page={page}
         limit={limit}
       />

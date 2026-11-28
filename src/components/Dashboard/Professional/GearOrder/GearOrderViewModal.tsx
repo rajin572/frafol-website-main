@@ -28,19 +28,19 @@ const GearOrderViewModal: React.FC<GearOrderViewModalProps> = ({
 
   // The seller only gets their own (seller -> customer) invoices, one button each: the payment
   // one for every order that is not cancelled, the final one once the order is delivered.
-  const hasPaymentInvoice = !!currentRecord && currentRecord.orderStatus !== "cancelled";
+  const hasPaymentInvoice = !!currentRecord && currentRecord?.orderStatus !== "cancelled";
   const hasFinalInvoice = currentRecord?.orderStatus === "delivered";
 
   const handlePaymentInvoiceDownload = (record: IGearOrder) =>
     downloadInvoices(
       creatorPaymentInvoice(buildGearInvoices(record)),
-      `${record.orderId}-faktura-platba.pdf`
+      `${record?.orderId}-faktura-platba.pdf`
     );
 
   const handleFinalInvoiceDownload = (record: IGearOrder) =>
     downloadInvoices(
       creatorFinalInvoice(buildGearInvoices(record)),
-      `${record.orderId}-faktura-konecna.pdf`
+      `${record?.orderId}-faktura-konecna.pdf`
     );
 
   return (
@@ -115,7 +115,7 @@ const GearOrderViewModal: React.FC<GearOrderViewModalProps> = ({
               {currentRecord?.paymentStatus === "pending"
                 ? "Čakajúca"
                 : currentRecord?.paymentStatus
-                ? currentRecord?.paymentStatus?.charAt(0).toUpperCase() +
+                ? currentRecord?.paymentStatus?.charAt(0)?.toUpperCase() +
                 currentRecord?.paymentStatus?.slice(1)
                 : "N/A"}
             </p>

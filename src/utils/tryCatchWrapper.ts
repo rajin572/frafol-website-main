@@ -56,10 +56,10 @@ const tryCatchWrapper = async (
 
     const res = await asyncFunction(req);
 
-    if (!res.success) {
+    if (!res?.success) {
       console.log(res);
       // setError?.(res.message);
-      throw new Error(res.message);
+      throw new Error(res?.message);
     } else {
       // Show success toast only if showToast is true
       if (showToast) {
@@ -69,7 +69,7 @@ const tryCatchWrapper = async (
             duration: 2000,
           });
         } else {
-          toast.success(res.message, {
+          toast.success(res?.message, {
             id: toastId,
             duration: 2000,
           });
@@ -90,12 +90,12 @@ const tryCatchWrapper = async (
 
     // Check if error is related to file size/body limit
     if (
-      errorMessage.toLowerCase().includes("body size") ||
-      errorMessage.toLowerCase().includes("exceeded") ||
-      errorMessage.toLowerCase().includes("10mb") ||
-      errorMessage.toLowerCase().includes("body limit") ||
-      errorMessage.toLowerCase().includes("unexpected end of form") ||
-      errorMessage.toLowerCase().includes("too large")
+      errorMessage?.toLowerCase()?.includes("body size") ||
+      errorMessage?.toLowerCase()?.includes("exceeded") ||
+      errorMessage?.toLowerCase()?.includes("10mb") ||
+      errorMessage?.toLowerCase()?.includes("body limit") ||
+      errorMessage?.toLowerCase()?.includes("unexpected end of form") ||
+      errorMessage?.toLowerCase()?.includes("too large")
     ) {
       displayError =
         "Veľkosť súboru je príliš veľká! Maximálna veľkosť nahrávania je 500 MB. Nahrajte menšie súbory.";
