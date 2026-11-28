@@ -8,6 +8,7 @@ import ReuseInput from "../ui/Form/ReuseInput";
 import type { Rule } from "antd/es/form";
 import { IGear, IProfile } from "@/types";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { slovakPhoneRules } from "@/utils/phone";
 import { useAppDispatch } from "@/redux/hooks";
 import { clearCart } from "@/redux/features/cart/cartSlice";
 import { gearOrder } from "@/services/GearOrder/GearOrderApi";
@@ -57,7 +58,7 @@ const inputFields: {
       label: "Telefónne číslo",
       placeholder: "Zadajte telefónne číslo",
       required: true,
-      rules: [{ required: true, message: "Telefónne číslo je povinné" }] as Rule[],
+      rules: slovakPhoneRules(),
     },
     {
       name: "email",

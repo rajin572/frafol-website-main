@@ -231,7 +231,7 @@ const UserOrderCard = ({
                     couponStatus &&
                     <>
                       <p className="text-base sm:text-lg lg:text-xl font-semibold text-red-500">
-                        -{couponStatus?.data?.amount}€
+                        -{Number(couponStatus?.data?.amount).toFixed(2)}€
                       </p>
                       <hr className="" />
                       <p className="text-base sm:text-lg lg:text-xl font-semibold">

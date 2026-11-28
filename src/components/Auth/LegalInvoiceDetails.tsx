@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import ReusableForm from "../ui/Form/ReuseForm";
 import ReuseInput from "../ui/Form/ReuseInput";
+import { slovakPhoneRules } from "@/utils/phone";
 import ReuseButton from "../ui/Button/ReuseButton";
 import { Form, Typography } from "antd";
 import { useRouter } from "next/navigation";
@@ -27,7 +28,7 @@ const BusinessInputStructure = [
   },
   {
     name: "phone",
-    type: "number",
+    type: "tel",
     inputType: "normal",
     // label: "Phone Number"
     label: "Telefónne číslo",
@@ -35,7 +36,7 @@ const BusinessInputStructure = [
     placeholder: "Zadajte svoje telefónne číslo",
     labelClassName: "!font-semibold !text-secondary-color",
     // rules: [{ required: true, message: "Phone Number is required" }]
-    rules: [{ required: true, message: "Telefónne číslo je povinné" }],
+    rules: slovakPhoneRules(),
   },
   {
     name: "ico",

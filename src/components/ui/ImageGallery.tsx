@@ -27,6 +27,7 @@ const ImageGallery = <T,>({
             <GalleryCard
               showOnlyImage={showOnlyImage}
               key={index}
+              index={index}
               gallery={item}
               arrayOfImages={arrayOfImages}
               photoView={photoView}

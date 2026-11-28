@@ -383,7 +383,8 @@ const ProfessionalEventViewModal: React.FC<ProfessionalEventViewModalProps> = ({
                     Suma bez servisného poplatku:
                   </span>{" "}
                   <span translate="no">
-                    {Number(currentRecord?.totalPrice?.toFixed(2)) - Number(serviceFeeAmount?.toFixed(2))}€
+                    {/* toFixed(2) after the subtraction: subtracting two rounded numbers still leaves 344.40000000000003 */}
+                    {(Number(currentRecord?.totalPrice) - Number(serviceFeeAmount)).toFixed(2)}€
                   </span>
                 </p>
                 <p className="text-sm sm:text-sm lg:text-base xl:text-lg mt-2">
@@ -395,7 +396,7 @@ const ProfessionalEventViewModal: React.FC<ProfessionalEventViewModalProps> = ({
                 {couponDiscountAmount > 0 && (
                   <p className="text-sm sm:text-sm lg:text-base xl:text-lg mt-2">
                     <span className="font-semibold">
-                      Coupon Discount ({currentRecord?.couponCode} - {couponDiscountAmount}):
+                      Coupon Discount ({currentRecord?.couponCode} - {couponDiscountAmount.toFixed(2)}):
                     </span>{" "}
                     <span translate="no" className="text-red-600">-{couponDiscountAmount.toFixed(2)}€</span>
                   </p>

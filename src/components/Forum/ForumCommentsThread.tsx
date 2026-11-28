@@ -10,6 +10,7 @@ import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import { addNewComment } from "@/services/ComentsService/ComentsServiceApi";
 import { useGetUserData } from "@/context/useGetUserData";
 import { getFriendlyErrorMessage } from "@/utils/errorMessage";
+import Link from "next/link";
 
 const COMMENT_ERROR = "Komentár sa nepodarilo odoslať. Skúste to prosím znova.";
 
@@ -55,8 +56,11 @@ const ForumCommentsThread = ({
   totalComments,
   page,
   limit,
+  canComment,
 }: {
   id: string;
+  // false for a visitor who is not signed in: no write box, no "Odpovedať".
+  canComment: boolean;
   comments: ThreadComment[];
   totalComments: number;
   page: number;
@@ -216,12 +220,26 @@ const ForumCommentsThread = ({
   return (
     <>
       {/* Write box first, so it is in view right away; "Odpovedať" on a comment scrolls back to it */}
-      <ForumSubmitReply onSubmitComment={submitComment} />
+      {canComment ? (
+        <ForumSubmitReply onSubmitComment={submitComment} />
+      ) : (
+        <div className="!mt-5 flex w-full flex-col items-start gap-3 rounded-2xl bg-background-color/50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          {/* You need to sign in to write a comment or a reply. */}
+          <p className="text-sm sm:text-base font-medium text-base-color">Komentovať a odpovedať môžu len prihlásení používatelia.</p>
+          <Link
+            href="/sign-in"
+            className="shrink-0 rounded-lg bg-secondary-color px-6 py-2.5 text-sm sm:text-base font-semibold !text-primary-color transition hover:opacity-90"
+          >
+            {/* Sign in */}
+            Prihlásiť sa
+          </Link>
+        </div>
+      )}
 
       {shownComments.length > 0 && (
         <div className="mt-6 w-full space-y-6 border-t border-base-color/10 pt-6">
           {shownComments.map((item) => (
-            <ForumReplyCard item={item} key={item._id} />
+            <ForumReplyCard item={item} key={item._id} canReply={canComment} />
           ))}
         </div>
       )}

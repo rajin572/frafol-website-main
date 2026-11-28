@@ -1,9 +1,11 @@
+"use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getMediaUrl } from "@/utils/mediaUrl";
+import { cn } from "@/lib/utils";
 import { Image as AntdImage } from "antd";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface GalleryCardProps {
   gallery: any;
@@ -11,17 +13,56 @@ interface GalleryCardProps {
   arrayOfImages?: boolean;
   photoView?: boolean;
   previewGroup?: boolean;
+  // Position in the gallery. Only used to vary the height of the grey placeholder.
+  index?: number;
 }
+
+// Height of the grey placeholder while a photo is still loading. The real height is only known once
+// the photo has arrived, so the ratios are cycled by position: the grid then looks like a masonry
+// from the start, instead of a blank area where photos pop in one by one.
+const PLACEHOLDER_RATIOS = ["4 / 5", "1 / 1", "4 / 3", "3 / 4", "5 / 4", "2 / 3"];
 
 const GalleryCard = ({
   gallery,
   showOnlyImage = false,
   arrayOfImages = false,
   photoView = false,
+  index = 0,
 }: GalleryCardProps) => {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  // Waits for the photo inside the box (next/image or the Ant Design preview image). A photo that is
+  // already complete (cached, or loaded before the page was hydrated) is detected at once.
+  useEffect(() => {
+    const img = boxRef.current?.querySelector("img");
+    if (!img) {
+      setLoaded(true);
+      return;
+    }
+    if (img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+      return;
+    }
+    const done = () => setLoaded(true); // also on error: a broken photo must not pulse forever
+    img.addEventListener("load", done);
+    img.addEventListener("error", done);
+    return () => {
+      img.removeEventListener("load", done);
+      img.removeEventListener("error", done);
+    };
+  }, []);
 
   const content = (
-    <div className="relative group w-full">
+    <div
+      ref={boxRef}
+      className={cn(
+        "relative group w-full",
+        // While loading: a pulsing grey box of a fixed ratio, the (invisible) photo fills it.
+        !loaded && "animate-pulse motion-reduce:animate-none rounded-lg bg-gray-200 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full"
+      )}
+      style={!loaded ? { aspectRatio: PLACEHOLDER_RATIOS[index % PLACEHOLDER_RATIOS.length] } : undefined}
+    >
       {photoView ? (
         <AntdImage
           src={arrayOfImages ? getMediaUrl(gallery) : getMediaUrl(gallery?.image)}
@@ -32,11 +73,10 @@ const GalleryCard = ({
         <Image
           width={2000}
           height={2000}
+          sizes="(min-width: 1024px) 33vw, (min-width: 600px) 50vw, 100vw"
           src={arrayOfImages ? getMediaUrl(gallery) : getMediaUrl(gallery?.image)}
           alt={gallery?.name ? gallery?.name : gallery?.name || "gallery Image"}
           className="w-full h-full object-cover rounded-lg"
-          fetchPriority="high"
-          priority={true}
         />
       )}
 
@@ -50,7 +90,9 @@ const GalleryCard = ({
     </div>
   );
   return (
-    <div>
+    // w-full: the masonry puts each card in a flex row, where the width would otherwise come from the
+    // photo inside (0 while only the grey placeholder is there).
+    <div className="w-full">
       {!showOnlyImage ? (
         <Link href={`/professionals/${gallery?.userId}`}>{content}</Link>
       ) : (

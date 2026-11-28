@@ -39,10 +39,12 @@ const WorkSection = ({
       <FiChevronDown className={`text-2xl transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
     </button>
 
+    {/* Opens to the real height of the content. A fixed max-height (it used to be 10000px) cut off the
+        last photos of a creator with many of them. */}
     <div
-      className={`overflow-hidden transition-all duration-300 ${open ? "max-h-[10000px] opacity-100" : "max-h-0 opacity-0"}`}
+      className={`grid transition-[grid-template-rows,opacity] duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
     >
-      <div className="p-6 pt-8">{children}</div>
+      <div className={`min-h-0 overflow-hidden transition-[padding] duration-300 ${open ? "p-6 pt-8" : "p-0"}`}>{children}</div>
     </div>
   </div>
 );

@@ -7,6 +7,7 @@ import ReuseInput from "../ui/Form/ReuseInput";
 import ReuseSelect from "../ui/Form/ReuseSelect";
 import ReuseButton from "../ui/Button/ReuseButton";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
+import { slovakPhoneRules } from "@/utils/phone";
 import { registerInsurance } from "@/services/InsuranceService/InsuranceServiceApi";
 
 const InsuranceForm = () => {
@@ -80,10 +81,11 @@ const InsuranceForm = () => {
         <ReuseInput
           name="phoneNumber"
           inputType="text"
+          type="tel"
           placeholder="Zadajte svoje telefónne číslo"
           label="Telefónne číslo"
           labelClassName="!font-semibold"
-          rules={[{ required: true, message: "Telefónne číslo je povinné" }]}
+          rules={slovakPhoneRules()}
         />
         <ReuseInput
           name="address"

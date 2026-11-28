@@ -9,6 +9,7 @@ import ReuseInput from "../ui/Form/ReuseInput";
 import ReuseButton from "../ui/Button/ReuseButton";
 import { ICategory, IProfile } from "@/types";
 import { getMediaUrl } from "@/utils/mediaUrl";
+import { slovakPhoneRules } from "@/utils/phone";
 import { FaAddressCard, FaUser } from "react-icons/fa6";
 import { HiLocationMarker } from "react-icons/hi";
 import { IoMdMail } from "react-icons/io";
@@ -51,14 +52,14 @@ const userInputStructure = [
 
   {
     name: "phone",
-    type: "text",
+    type: "tel",
     inputType: "tel",
     /* label: "Phone number", */
     label: "Telefónne číslo",
     placeholder: "Zadajte svoje telefónne číslo",
     labelClassName: "!font-medium  !text-secondary-color",
     inputClassName: "!py-2 !w-full",
-    rules: [{ required: true, message: "Telefónne číslo je povinné" }],
+    rules: slovakPhoneRules(),
     disable: false,
   },
   {
@@ -147,14 +148,14 @@ const companyInputStructure = [
   },
   {
     name: "phone",
-    type: "text",
+    type: "tel",
     inputType: "tel",
     /* label: "Phone number", */
     label: "Telefónne číslo",
     placeholder: "Zadajte svoje telefónne číslo",
     labelClassName: "!font-medium  !text-secondary-color",
     inputClassName: "!py-2 !w-full",
-    rules: [{ required: true, message: "Telefónne číslo je povinné" }],
+    rules: slovakPhoneRules(),
     disable: false,
   },
   {
@@ -259,14 +260,14 @@ const professionalInputStructure = [
   },
   {
     name: "phone",
-    type: "text",
+    type: "tel",
     inputType: "tel",
     /* label: "Phone number", */
     label: "Telefónne číslo",
     placeholder: "Zadajte svoje telefónne číslo",
     labelClassName: "!font-medium  !text-secondary-color",
     inputClassName: "!py-2 !w-full",
-    rules: [{ required: true, message: "Telefónne číslo je povinné" }],
+    rules: slovakPhoneRules(),
     disable: false,
   },
   {

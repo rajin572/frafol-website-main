@@ -27,6 +27,7 @@ interface IGear {
   vatAmount: number;
   shippingCompany: IGearShippingCompany;
   extraInformation: string;
+  status?: "In Stock" | "Sold Out";
   approvalStatus: "approved" | "pending" | "rejected"; // Union type for status
   isDeleted: boolean;
   createdAt: string; // ISO string format

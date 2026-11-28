@@ -3,6 +3,7 @@ import { fetchWithAuth } from "@/lib/fetchWraper";
 import TagTypes from "@/helpers/config/TagTypes";
 import { ICommunityComment } from "@/types";
 import ForumCommentsThread from "./ForumCommentsThread";
+import { getAuthToken } from "@/lib/getAuthToken";
 
 const ForumAllComents = async ({ id, page }: { id: string; page: number }) => {
   const limit = 5;
@@ -13,6 +14,10 @@ const ForumAllComents = async ({ id, page }: { id: string; page: number }) => {
   });
 
   const data = await res.json();
+
+  // Only a signed-in visitor can write a comment or a reply. Decided here, on the server, so the first
+  // HTML already shows the right thing (reading the cookie in the browser would differ from it).
+  const canComment = !!(await getAuthToken());
 
   const allComments: ICommunityComment[] = Array.isArray(data?.data) ? data.data : [];
 
@@ -33,6 +38,7 @@ const ForumAllComents = async ({ id, page }: { id: string; page: number }) => {
       <ForumCommentsThread
         id={id}
         comments={paginatedData}
+        canComment={canComment}
         totalComments={allComments.length}
         page={page}
         limit={limit}

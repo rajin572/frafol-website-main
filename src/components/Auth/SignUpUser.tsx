@@ -21,6 +21,7 @@ import ReuseDatePicker from "../ui/Form/ReuseDatePicker";
 import ReuseSelect from "../ui/Form/ReuseSelect";
 import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
 import { markOtpSent } from "@/hook/useOtpCooldown";
+import { slovakPhoneRules } from "@/utils/phone";
 
 const userInputStructure = [
   {
@@ -51,13 +52,15 @@ const userInputStructure = [
   },
   {
     name: "phone",
-    type: "number",
+    type: "tel",
     inputType: "normal",
     // label: "Phone Number"
     label: "Telefónne číslo",
     // placeholder: "Enter your phone number"
     placeholder: "Zadajte svoje telefónne číslo",
     labelClassName: "!font-semibold !text-secondary-color",
+    // rules: [{ required: true, message: "Phone number is required" }]
+    rules: slovakPhoneRules(),
   },
   {
     name: "address",
@@ -140,7 +143,7 @@ const companyInputStructure = [
   },
   {
     name: "phone",
-    type: "number",
+    type: "tel",
     inputType: "normal",
     // label: "Phone Number"
     label: "Telefónne číslo",
@@ -148,7 +151,7 @@ const companyInputStructure = [
     placeholder: "Zadajte svoje telefónne číslo",
     labelClassName: "!font-semibold !text-secondary-color",
     // rules: [{ required: true, message: "Phone number is required" }]
-    rules: [{ required: true, message: "Telefónne číslo je povinné" }],
+    rules: slovakPhoneRules(),
   },
   {
     name: "ico",

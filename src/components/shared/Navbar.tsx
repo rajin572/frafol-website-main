@@ -70,6 +70,9 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
   const socket = useSocket()?.socket;
   const path = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Controlled, so it can be closed after a click on a notification. It opens on hover, and on a phone
+  // nothing "un-hovers" after the tap: the list used to stay open on top of the page that was opened.
+  const [notificationOpen, setNotificationOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [height, setHeight] = useState(0);
@@ -118,6 +121,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
 
   // Page change (client navigation) → pick up notifications and messages that arrived meanwhile.
   useEffect(() => {
+    setNotificationOpen(false); // the list belongs to the page it was opened on
     if (!token) return;
     refreshNotifications(true);
     refreshMessageCount();
@@ -187,7 +191,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
   ];
 
   const notificationMenu = (
-    <div className="w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5">
+    <div className="w-full overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 sm:w-[340px]">
       <div className="flex items-center justify-between border-b border-base-color/10 px-4 py-3">
         <p className="text-base font-extrabold text-base-color">Upozornenia</p>
         <GoBellFill className="text-secondary-color" />
@@ -196,6 +200,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
         {allNotifications?.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())?.slice(0, 6)?.map((notification: INotification) => (
           <Link
             href={getNotificationRedirectUrl(notification, userData?.role)}
+            onClick={() => setNotificationOpen(false)}
             className={`block rounded-xl p-2.5 transition duration-200 hover:bg-background-color ${notification?.isRead ? "" : "bg-secondary-color/[0.04]"}`}
             key={notification?._id}
           >
@@ -224,6 +229,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
       <div className="border-t border-base-color/10 p-3">
         <Link
           href={`/notifications`}
+          onClick={() => setNotificationOpen(false)}
           className="flex w-full items-center justify-center gap-2 rounded-full !bg-secondary-color py-2 text-sm font-bold !text-primary-color transition hover:opacity-90"
         >
           Zobraziť viac <ArrowRight className="size-4" />
@@ -342,8 +348,13 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
 
       <Dropdown
         overlay={notificationMenu}
+        // On a phone the bell sits in the middle of the menu, so a popup of its own width does not fit on
+        // either side of it and ran off the screen. There it is pinned to both screen edges instead.
+        rootClassName="max-sm:left-4! max-sm:right-4! max-sm:w-auto!"
         trigger={["hover"]}
+        open={notificationOpen}
         onOpenChange={(open) => {
+          setNotificationOpen(open);
           if (open) refreshNotifications(false);
           handleResetNotification();
         }}

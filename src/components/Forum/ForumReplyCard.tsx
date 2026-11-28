@@ -28,7 +28,7 @@ const SendingLabel = () => (
 
 // One comment as a thread: avatar on the left; a bubble with name, date and text, the actions under
 // it, and its replies nested below.
-const ForumReplyCard = ({ item }: { item: ThreadComment }) => {
+const ForumReplyCard = ({ item, canReply = true }: { item: ThreadComment; canReply?: boolean }) => {
   const [isReplyVisible, setIsReplyVisible] = React.useState(false);
 
   // A reply that was just written is shown straight away, so open the replies for it.
@@ -97,14 +97,16 @@ const ForumReplyCard = ({ item }: { item: ThreadComment }) => {
           <div className="mt-2 pl-1"><SendingLabel /></div>
         ) : (
         <div className="mt-2 flex flex-wrap items-center gap-2 pl-1">
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold text-base-color/65 cursor-pointer transition-colors hover:bg-background-color hover:text-secondary-color"
-            onClick={() => handleReply(item)}
-          >
-            <LuReply className="size-4" />
-            {/* Reply */} Odpovedať
-          </button>
+          {canReply && (
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold text-base-color/65 cursor-pointer transition-colors hover:bg-background-color hover:text-secondary-color"
+              onClick={() => handleReply(item)}
+            >
+              <LuReply className="size-4" />
+              {/* Reply */} Odpovedať
+            </button>
+          )}
           {
             item?.replies?.length > 0 && (
               <button

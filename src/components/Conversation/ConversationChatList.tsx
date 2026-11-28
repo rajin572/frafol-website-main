@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import ConversationChatListCard from "./ConversationChatListCard";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import {
@@ -11,6 +11,8 @@ import { useSocket } from "../../context/socket-context";
 import { IConversation } from "@/types/conversation.type";
 import SearchInput from "../ui/Form/ReuseSearchInput";
 import { useGetUserData } from "@/context/useGetUserData";
+import { getMyChatList } from "@/services/ConversationService/ConversationServiceApi";
+import { mergeConversations } from "@/utils/mergeConversations";
 
 const ConversationChatList = ({
   conversation,
@@ -26,9 +28,25 @@ const ConversationChatList = ({
 
   const seletedConversation = useAppSelector(selectSelectedChatUser);
   const [chatList, setChatList] = useState<IConversation[]>([]);
+  const syncTimer = useRef<number | undefined>(undefined);
 
   const myUserId = user?.userId;
   const openChatId = seletedConversation?.chat?._id;
+
+  // The open conversation, readable from callbacks that must not be re-created when it changes.
+  const openChatIdRef = useRef(openChatId);
+  useEffect(() => {
+    openChatIdRef.current = openChatId;
+  }, [openChatId]);
+
+  // Brings the list up to date with the server (see mergeConversations). The socket is the fast path,
+  // but it can miss a message (tab in the background, phone asleep, reconnecting) and a server answer
+  // can arrive after a newer socket message, so the unread circle was sometimes missing.
+  const syncWithServer = useCallback(async () => {
+    const fresh = await getMyChatList(new URLSearchParams(window.location.search).get("search") || "");
+    if (!fresh) return;
+    setChatList((prev) => mergeConversations(prev, fresh, openChatIdRef.current));
+  }, []);
 
   const handleNewMessage = useCallback((message: any) => {
     const { chatId, text: rawText, sender, time } = message;
@@ -110,24 +128,43 @@ const ConversationChatList = ({
       }
 
       handleNewMessage(message);
+
+      // A moment later, check with the server: it also counts what this event may not have shown.
+      window.clearTimeout(syncTimer.current);
+      syncTimer.current = window.setTimeout(syncWithServer, 1500);
     };
     const onOnlineUser = (online: any) => {
       dispatch(setOnlineUsers(online));
     };
 
+    // Socket (re)connected: messages sent while it was down never arrived as events.
+    const onConnect = () => syncWithServer();
+    // Tab or phone app brought back to the front: timers and sockets are throttled in the background.
+    const onVisible = () => {
+      if (document.visibilityState === "visible") syncWithServer();
+    };
+
     socket.on(`newMessage`, onNewMessage);
     socket.on("onlineUser", onOnlineUser);
+    socket.on("connect", onConnect);
+    document.addEventListener("visibilitychange", onVisible);
 
     // Remove only our own handlers: other components (the navbar badge) listen to the same events.
     return () => {
       socket.off("onlineUser", onOnlineUser);
       socket.off("newMessage", onNewMessage);
+      socket.off("connect", onConnect);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.clearTimeout(syncTimer.current);
     };
-  }, [dispatch, handleNewMessage, socket, user?.userId]);
+  }, [dispatch, handleNewMessage, socket, user?.userId, syncWithServer]);
 
+  // The page sends a new list whenever it is rendered again on the server (opening a conversation,
+  // sending a message). Merge it instead of replacing, so a message the socket delivered a moment
+  // earlier is not lost.
   useEffect(() => {
     if (conversation) {
-      setChatList(conversation);
+      setChatList((prev) => mergeConversations(prev, conversation, openChatIdRef.current));
     }
   }, [conversation]);
 

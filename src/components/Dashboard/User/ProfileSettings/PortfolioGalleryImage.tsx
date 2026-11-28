@@ -154,11 +154,12 @@ const PortfolioGalleryImage = ({ myData }: { myData: IProfile }) => {
                             />
                         </button>
 
+                        {/* Opens to the real height of the content: a fixed max-height cut off the last items. */}
                         <div
-                            className={`overflow-hidden transition-all duration-300 ${openSections.images ? 'max-h-[10000px] opacity-100' : 'max-h-0 opacity-0'
+                            className={`grid transition-[grid-template-rows,opacity] duration-300 ${openSections.images ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                                 }`}
                         >
-                            <div className="p-6 pt-10">
+                            <div className={`min-h-0 overflow-hidden transition-[padding] duration-300 ${openSections.images ? 'p-6 pt-10' : 'p-0'}`}>
                                 <AntdImage.PreviewGroup>
                                     <ResponsiveMasonry columnsCountBreakPoints={columnsCountBreakPoints}>
                                         <Masonry gutter="10px">
@@ -205,11 +206,12 @@ const PortfolioGalleryImage = ({ myData }: { myData: IProfile }) => {
                             />
                         </button>
 
+                        {/* Opens to the real height of the content: a fixed max-height cut off the last items. */}
                         <div
-                            className={`overflow-hidden transition-all duration-300 ${openSections.videos ? 'max-h-[10000px] opacity-100' : 'max-h-0 opacity-0'
+                            className={`grid transition-[grid-template-rows,opacity] duration-300 ${openSections.videos ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                                 }`}
                         >
-                            <div className="p-6 pt-10">
+                            <div className={`min-h-0 overflow-hidden transition-[padding] duration-300 ${openSections.videos ? 'p-6 pt-10' : 'p-0'}`}>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                     {galleryVideos.map((item, index) => (
                                         <GalleryVideoPlayer
