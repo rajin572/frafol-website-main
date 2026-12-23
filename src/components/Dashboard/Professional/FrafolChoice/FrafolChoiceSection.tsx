@@ -125,7 +125,7 @@ const FrafolChoiceSection = ({ subscriptionData, allPacks, myData }: { subscript
                     Frafol Boost is a paid profile highlighting feature that makes your profile more visible to clients on the Frafol platform.
                 </p> */}
                 <p className="text-sm sm:text-base lg:text-lg mt-4 text-base-color/80">
-                    Odporúča Frafol je platená funkcia zvýraznenia profilu, vďaka ktorej bude váš profil pre klientov na platforme Frafol viditeľnejší.
+                    Odporúča Frafol je platená funkcia zvýraznenia profilu, vďaka ktorej bude Váš profil pre klientov na platforme Frafol viditeľnejší.
                 </p>
             </div>
             <ul className="mt-5 flex-1 space-y-4 p-2 mb-3 rounded-lg">

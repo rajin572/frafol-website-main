@@ -14,6 +14,7 @@ import { getMediaUrl } from "@/utils/mediaUrl";
 import { formatDate, formetTime } from "@/utils/dateFormet";
 import { useGetUserData } from "@/context/useGetUserData";
 import Link from "next/link";
+import { workshopLocationLabel } from "@/utils/workshopLabels";
 
 const metaClass = "flex min-w-0 items-center gap-2 text-sm sm:text-[15px] font-medium text-base-color/80";
 const metaIconClass = "size-4 shrink-0 text-secondary-color";
@@ -80,7 +81,7 @@ const WorkShopsCards = ({ data, handleModalOpen }: { data: IWorkshop, handleModa
             ) : (
               <FaLocationDot className={metaIconClass} />
             )}
-            <p className="truncate capitalize">{data?.locationType}</p>
+            <p className="truncate">{workshopLocationLabel(data?.locationType)}</p>
           </div>
           {data?.locationType !== "online" && (
             <div className={metaClass}>
@@ -95,7 +96,7 @@ const WorkShopsCards = ({ data, handleModalOpen }: { data: IWorkshop, handleModa
           <div className={metaClass}>
             <LuUsers className={metaIconClass} />
             <p>
-              {data?.totalParticipants} / {data?.maxParticipant} participants
+              {data?.totalParticipants} / {data?.maxParticipant} účastníkov
             </p>
           </div>
           <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-background-color">

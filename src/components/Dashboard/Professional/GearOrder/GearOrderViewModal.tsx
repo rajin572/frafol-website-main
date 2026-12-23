@@ -216,7 +216,7 @@ const GearOrderViewModal: React.FC<GearOrderViewModalProps> = ({
         {/* Shipping Method */}
         <div className="bg-white rounded-lg border border-[#E1E1E1] p-4">
           {/* <h3 className="font-semibold mb-2">Preferred Shipping Method</h3> */}
-          <h3 className="font-semibold mb-2">Uprednostňovaná spôsob dopravy</h3>
+          <h3 className="font-semibold mb-2">Spôsob dopravy</h3>
           <p className="text-sm ">
             {currentRecord?.gearMarketplaceId?.shippingCompany?.name} -{" "}
             {currentRecord?.gearMarketplaceId?.shippingCompany?.price?.toFixed(2)}€

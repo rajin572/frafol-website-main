@@ -48,7 +48,8 @@ const WorkshopEarningTable = ({
       ),
     },
     {
-      title: "Vyplatené administrátorom",
+      /* title: "Vyplatené administrátorom", */
+      title: "Vyplatenie",
       key: "instructorPaid",
       render: (_: any, record: any) => (
         <Tag color={record?.instructorPayment?.status === "received" ? "green" : "orange"}>

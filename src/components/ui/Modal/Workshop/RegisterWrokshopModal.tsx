@@ -9,7 +9,7 @@ import { createWorkshopOrder } from "@/services/WorkshopOrderService/WorkshopOrd
 import { useRouter } from "next/navigation";
 import { getMediaUrl } from "@/utils/mediaUrl";
 import Image from "next/image";
-import { IoCalendarOutline } from "react-icons/io5";
+import { IoCalendarOutline, IoCardOutline } from "react-icons/io5";
 import { LuClock, LuUsers } from "react-icons/lu";
 import { FaLocationDot } from "react-icons/fa6";
 import { AllImages } from "../../../../../public/assets/AllImages";
@@ -20,6 +20,7 @@ import { useGetUserData } from "@/context/useGetUserData";
 import ReuseInput from "../../Form/ReuseInput";
 import { companyInputStructure, userInputStructure } from "../Professional/ProfessionalBookingModal";
 import { IProfile } from "@/types";
+import { workshopLocationLabel } from "@/utils/workshopLabels";
 
 interface RegisterWrokshopModalProps<T> {
     isModalVisible: boolean;
@@ -189,8 +190,8 @@ const RegisterWrokshopModal: React.FC<RegisterWrokshopModalProps<any>> = ({
                         </div>
                         <div className="flex items-center gap-2 mt-1">
                             <FaLocationDot className="text-secondary-color text-sm sm:text-base lg:text-lg" />
-                            <p className="text-sm sm:text-sm lg:text-base font-semibold capitalize">
-                                {currentRecord?.locationType}
+                            <p className="text-sm sm:text-sm lg:text-base font-semibold">
+                                {workshopLocationLabel(currentRecord?.locationType)}
                             </p>
                         </div>
                         {currentRecord?.locationType !== "online" && (
@@ -205,7 +206,14 @@ const RegisterWrokshopModal: React.FC<RegisterWrokshopModalProps<any>> = ({
                         <div className="flex items-center gap-2 mt-1">
                             <LuUsers className="text-secondary-color text-sm sm:text-base lg:text-lg" />
                             <p className="text-sm sm:text-sm lg:text-base font-semibold">
-                                {currentRecord?.maxParticipant} participants
+                                {currentRecord?.maxParticipant} účastníkov
+                            </p>
+                        </div>
+                        {/* Payment: by card online */}
+                        <div className="flex items-center gap-2 mt-1">
+                            <IoCardOutline className="text-secondary-color text-sm sm:text-base lg:text-lg" />
+                            <p className="text-sm sm:text-sm lg:text-base font-semibold">
+                                Platba kartou online.
                             </p>
                         </div>
                     </div>
@@ -362,6 +370,10 @@ const RegisterWrokshopModal: React.FC<RegisterWrokshopModalProps<any>> = ({
                                     </p>
                                 </>
                             }
+                            {/* Service fee included */}
+                            <p className="text-xs sm:text-sm text-base-color/60 font-normal">
+                                Vrátane servisného poplatku
+                            </p>
 
                         </div>
                         {userData?.userId !== currentRecord?.authorId?._id && (

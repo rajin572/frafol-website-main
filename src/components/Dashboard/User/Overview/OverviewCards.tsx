@@ -26,7 +26,7 @@ const OverviewCard = ({ overview }: { overview: IDashboardStats }) => {
       id: 3,
       background: "#ffffff",
       /* name: "Total Spent", */
-      name: "Celková minutá suma",
+      name: "Celková zaplatená suma",
       icon: <RiMoneyEuroCircleFill className="size-6 text-secondary-color" />,
       count: `${overview.totalSpent?.toFixed(2)}€`,
     },

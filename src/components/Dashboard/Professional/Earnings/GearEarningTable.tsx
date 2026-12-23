@@ -48,7 +48,8 @@ const GearEarningTable = ({
       },
     },
     {
-      title: "Vyplatené administrátorom",
+      /* title: "Vyplatené administrátorom", */
+      title: "Vyplatenie",
       key: "adminPaid",
       render: (_: any, record: any) => (
         <Tag color={record?.adminPaid ? "green" : ""}>

@@ -62,7 +62,8 @@ const EventEarningTable = ({
       ),
     },
     {
-      title: "Vyplatené",
+      /* title: "Vyplatené", */
+      title: "Vyplatenie",
       key: "paid",
       render: (_: any, record: any) => (
         <Tag color={record?.serviceProviderPaid ? "green" : "red"}>
