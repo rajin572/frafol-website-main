@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import ReusableForm from "../ui/Form/ReuseForm";
 import { Checkbox, Form } from "antd";
 import Cookies from "js-cookie";
+import { formatTravelTowns } from "@/utils/townList";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import { registerUser } from "@/services/AuthService";
 import Link from "next/link";
@@ -75,7 +76,7 @@ const ReviewDetailsAndSubmit = () => {
       // label: "Towns I Can Travel To"
       label: "Mestá, do ktorých môžem cestovať",
       value: Array.isArray(parseData?.travelTowns) && parseData?.travelTowns?.length > 0
-        ? parseData?.travelTowns?.join(", ")
+        ? formatTravelTowns(parseData?.travelTowns)
         : "N/A",
     },
     {

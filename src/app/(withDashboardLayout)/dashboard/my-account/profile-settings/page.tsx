@@ -1,4 +1,3 @@
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
 import MyAccountProfile from "@/components/Dashboard/User/ProfileSettings/MyAccountProfile";
 import TagTypes from "@/helpers/config/TagTypes";
 import { fetchWithAuth } from "@/lib/fetchWraper";
@@ -23,15 +22,6 @@ const page = async ({
   const data = await res.json();
   const myData: IProfile = data?.data;
 
-  const townres = await fetchWithAuth(`/town`, {
-    next: {
-      tags: [TagTypes.town],
-    },
-  });
-
-  const towns = await townres.json();
-  const townData: ITown[] = towns?.data || [];
-
   const deleteStatus = {
     deleteRequestStatus: myData?.deleteRequestStatus ?? "none",
     deleteRequestReason: myData?.deleteRequestReason,
@@ -42,7 +32,6 @@ const page = async ({
     <MyAccountProfile
       activeTab={tab}
       myData={myData}
-      townData={townData}
       deleteStatus={deleteStatus}
     />
   );

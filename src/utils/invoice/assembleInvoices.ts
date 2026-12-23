@@ -100,7 +100,7 @@ export const assembleInvoices = (source: InvoiceSource): InvoiceSet => {
   };
 
   // Frafol invoices its service fee once, at payment. It has its own numbering sequence: the number
-  // comes from the backend, the creator's order-based number is only a stand-in until it does.
+  // comes from the backend.
   const feeInvoice = (
     meta: IInvoiceMeta | undefined,
     fallbackDate?: string | Date
@@ -110,7 +110,8 @@ export const assembleInvoices = (source: InvoiceSource): InvoiceSet => {
           kind: "payment",
           issuer: "frafol",
           orderNumber: source.orderId,
-          invoiceNumber: meta?.invoiceNumber || paymentNumber,
+          // Own numbering sequence: only the backend number is shown, never the creator's F1 number.
+          invoiceNumber: meta?.invoiceNumber || "",
           date: meta?.issueDate || fallbackDate,
           supplierRows: frafolRows(),
           customerRows: source.customerRows,

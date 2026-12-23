@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import ReuseButton from '@/components/ui/Button/ReuseButton';
 import DeleteModal from '@/components/ui/Modal/DeleteModal';
-import ProfileProtfolioUploadImageModal from '@/components/ui/Modal/Profile/ProfileProtfolioUploadImageModal';
+import ProfileProtfolioUploadImageModal, { MAX_BANNER_IMAGES } from '@/components/ui/Modal/Profile/ProfileProtfolioUploadImageModal';
 import { getMediaUrl } from "@/utils/mediaUrl";
 import { updateBannerImage } from '@/services/ProfileService/ProfileServiceApi';
 import tryCatchWrapper from '@/utils/tryCatchWrapper';
@@ -32,6 +32,9 @@ const PortfolioBannerImage = ({ myData }: { myData: IProfile }) => {
         setIsUploadModalVisible(false);
         setCurrentRecord(null);
     };
+
+    const bannerCount = myData?.bannerImages?.length || 0;
+    const limitReached = bannerCount >= MAX_BANNER_IMAGES;
 
     const columnsCountBreakPoints = { 350: 1, 600: 2, 1024: 3, 1440: 4 };
 
@@ -73,6 +76,7 @@ const PortfolioBannerImage = ({ myData }: { myData: IProfile }) => {
                     variant="secondary"
                     className="!w-fit"
                     onClick={showUploadModal}
+                    disabled={limitReached}
                 >
                     Nahrať novú fotografiu
                 </ReuseButton>
@@ -112,6 +116,7 @@ const PortfolioBannerImage = ({ myData }: { myData: IProfile }) => {
                 isModalVisible={isUploadModalVisible}
                 handleCancel={handleCancel}
                 type="banner"
+                existingCount={bannerCount}
             />
         </div>
     );

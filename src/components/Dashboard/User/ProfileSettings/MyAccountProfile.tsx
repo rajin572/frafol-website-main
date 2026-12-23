@@ -5,17 +5,14 @@ import ReusableTabs from "@/components/ui/ReusableTabs";
 import React from "react";
 import DeleteAccountPage, { TDeleteAccountStatus } from "./DeleteAccountPage";
 import { IProfile } from "@/types";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
 
 const MyAccountProfile = ({
   activeTab,
   myData,
-  townData,
   deleteStatus,
 }: {
   activeTab: "profile" | "changePassword" | "deleteAccount";
   myData: IProfile;
-  townData: ITown[];
   deleteStatus: TDeleteAccountStatus | null;
 }) => {
   return (
@@ -28,7 +25,7 @@ const MyAccountProfile = ({
             {
               label: "Upraviť profil",
               value: "profile",
-              content: <EditProfile myData={myData} towns={townData} />,
+              content: <EditProfile myData={myData} />,
             },
             {
               label: "Zmeniť heslo",

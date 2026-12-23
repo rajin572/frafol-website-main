@@ -200,7 +200,7 @@ const InvoicePage = ({ invoice }: { invoice: InvoiceData }) => {
       >
         {[
           ...(invoice.orderNumber ? [["Číslo objednávky", invoice.orderNumber]] : []),
-          ["Číslo faktúry", invoice.invoiceNumber],
+          ...(invoice.invoiceNumber ? [["Číslo faktúry", invoice.invoiceNumber]] : []),
           ["Dátum vystavenia", dateText],
           ["Dátum dodania", dateText],
           ...(invoice.extraMeta ?? []).map((row) => [row.label, row.value]),

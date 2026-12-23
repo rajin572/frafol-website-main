@@ -14,10 +14,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import ReusableForm from "../ui/Form/ReuseForm";
 import ReuseDatePicker from "../ui/Form/ReuseDatePicker";
 import dayjs from "dayjs";
-import ReuseSelect from "../ui/Form/ReuseSelect";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
+import TownSelect from "../ui/Form/TownSelect";
 
-const PhotographyCategorySeacrhFiltre = ({ townData, className }: { townData: ITown[]; className?: string }) => {
+const PhotographyCategorySeacrhFiltre = ({ className }: { className?: string }) => {
   const [form] = Form.useForm();
   const searchParams = useSearchParams();
   const pathName = usePathname();
@@ -158,10 +157,8 @@ const PhotographyCategorySeacrhFiltre = ({ townData, className }: { townData: IT
               {/* <ReuseDatePicker name="date" label="Available Date" /> */}
               <ReuseDatePicker name="date" label="Dátum" />
 
-              {townData && townData.length > 0 && (
-                <ReuseSelect
+                <TownSelect
                   mode="multiple"
-                  showSearch={true}
                   name="towns"
                   /* label="Towns" */
                   label="Mestá"
@@ -170,12 +167,7 @@ const PhotographyCategorySeacrhFiltre = ({ townData, className }: { townData: IT
                   labelClassName="!text-base-color !font-normal"
                   allowClear={true}
                   selectClassName="!h-auto !min-h-10"
-                  options={townData.map((town) => ({
-                    value: town.name,
-                    label: town.name,
-                  }))}
                 />
-              )}
 
               <div className="mt-1 flex items-center justify-between gap-3 border-t border-base-color/10 pt-4">
                 <button

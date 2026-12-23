@@ -154,6 +154,16 @@ export default function Footer() {
                     Algoritmus vyhľadávania
                   </Link>
                 </li>
+                <li>
+                  <Link href="/digital-services-act" className={linkClass}>
+                    Informácie v zmysle Aktu o digitálnych službách
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cookie-policy" className={linkClass}>
+                    Zásady používania cookies
+                  </Link>
+                </li>
               </ul>
             </div>
 

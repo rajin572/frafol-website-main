@@ -19,7 +19,7 @@ import ReuseDatePicker from "../ui/Form/ReuseDatePicker";
 import dayjs from "dayjs";
 import ReuseSelect from "../ui/Form/ReuseSelect";
 import { LuUser } from "react-icons/lu";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
+import TownSelect from "../ui/Form/TownSelect";
 
 const userInputStructure = [
   {
@@ -394,26 +394,13 @@ const professionalInputStructure = [
   },
 ];
 
-const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categories?: ICategory[], towns: ITown[] }) => {
+const EditProfile = ({ myData, categories }: { myData: IProfile, categories?: ICategory[] }) => {
 
   console.log(myData)
 
   const [form] = Form.useForm();
   const [selectedPhotographySpecializations, setSelectedPhotographySpecializations] = useState<string[]>([]);
   const [selectedVideographySpecializations, setSelectedVideographySpecializations] = useState<string[]>([]);
-  const [selectedTravelTowns, setSelectedTravelTowns] = useState<string[]>(myData?.travelTowns ?? []);
-
-  const allTownValues = towns?.map((t) => t.name) ?? [];
-
-  const handleTravelTownsChange = (values: string[]) => {
-    if (values.includes("__all__")) {
-      setSelectedTravelTowns(allTownValues);
-      form.setFieldValue("travelTowns", allTownValues);
-    } else {
-      setSelectedTravelTowns(values);
-    }
-  };
-
   const selectedRole = Form.useWatch("role", form);
 
   // Filter categories by type
@@ -509,7 +496,7 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
         values?.role === "videographer" || values?.role === "both"
           ? selectedVideographySpecializations
           : [],
-      travelTowns: selectedTravelTowns,
+      travelTowns: values?.travelTowns ?? [],
     };
 
     const formData = new FormData();
@@ -610,8 +597,7 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
                 disabled={input.disable}
               />
             ))}
-            <ReuseSelect
-              showSearch={true}
+            <TownSelect
               name="town"
               /* label="Town" */
               label="Mesto"
@@ -619,12 +605,6 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
               placeholder="Vyberte svoje mesto"
               labelClassName="!text-secondary-color !font-semibold"
               rules={[{ required: true, message: "Vyberte svoje mesto" }]}
-              options={
-                towns?.map((town) => ({
-                  value: town.name,
-                  label: town.name,
-                }))
-              }
             />
             <ReuseDatePicker
               name="dateOfBirth"
@@ -638,24 +618,16 @@ const EditProfile = ({ myData, categories, towns }: { myData: IProfile, categori
           {(myData?.role === "photographer" || myData?.role === "videographer" || myData?.role === "both") && (
             <>
               {/* Travel Towns */}
-              <ReuseSelect
-                showSearch={true}
+              <TownSelect
                 mode="multiple"
+                allowAll
                 name="travelTowns"
                 label="Mestá, do ktorých môžem cestovať"
                 placeholder="Vyberte mestá, do ktorých môžete cestovať"
                 labelClassName="!text-secondary-color !font-semibold"
                 rules={[{ required: true, message: "Vyberte aspoň jedno mesto, do ktorého môžete cestovať" }]}
                 allowClear={true}
-                onChange={handleTravelTownsChange}
                 selectClassName="!h-auto !min-h-10"
-                options={[
-                  { value: "__all__", label: "Vybrať všetky mestá" },
-                  ...towns?.map((town) => ({
-                    value: town.name,
-                    label: town.name,
-                  })),
-                ]}
               />
               {/* Role Select */}
               <ReuseSelect

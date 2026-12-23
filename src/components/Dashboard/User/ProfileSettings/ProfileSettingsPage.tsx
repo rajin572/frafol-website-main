@@ -8,14 +8,12 @@ import AccountCredentialPage from "./AccountCredentialPage";
 import OtherInformationPage from "./OtherInformationPage";
 import DeleteAccountPage, { TDeleteAccountStatus } from "./DeleteAccountPage";
 import { ICategory, IProfile } from "@/types";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
 
 const ProfileSettingsPage = ({
   activeTab,
   myData,
   portfolio,
   categories,
-  towns,
   deleteStatus,
 }: {
   activeTab:
@@ -28,7 +26,6 @@ const ProfileSettingsPage = ({
   myData: IProfile;
   portfolio: "introVideo" | "bannerImage" | "galleryImage";
   categories: ICategory[];
-  towns: ITown[];
   deleteStatus: TDeleteAccountStatus | null;
 }) => {
   return (
@@ -42,7 +39,7 @@ const ProfileSettingsPage = ({
               /* label: "Edit Profile", */
               label: "Upraviť profil",
               value: "profile",
-              content: <EditProfile myData={myData} categories={categories} towns={towns} />,
+              content: <EditProfile myData={myData} categories={categories} />,
             },
             {
               /* label: "Portfolio", */

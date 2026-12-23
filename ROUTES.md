@@ -555,6 +555,8 @@ Všetky právne a informačné stránky bežia pod `(withNavFooter)` s pätou st
 | **GDPR a Ochrana údajov** | `/data-protection` | `data-protection/page.tsx` | Zásady spracúvania a ochrany osobných údajov. |
 | **Kompatibilita webu** | `/website-functionality-compatibility` | `website-functionality-compatibility/page.tsx` | Technické požiadavky na prehliadače a zariadenia. |
 | **Algoritmus vyhľadávania** | `/search-algorithm` | `search-algorithm/page.tsx` | Vysvetlenie princípov radenia a odporúčania profilov. |
+| **Informácie v zmysle Aktu o digitálnych službách** | `/digital-services-act` | `digital-services-act/page.tsx` | Informácie podľa Aktu o digitálnych službách (obsah z dashboardu, kľúč `digitalServicesAct`). |
+| **Zásady používania cookies** | `/cookie-policy` | `cookie-policy/page.tsx` | Zásady používania cookies (obsah z dashboardu, kľúč `cookiePolicy`). |
 
 ---
 

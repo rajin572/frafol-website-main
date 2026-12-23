@@ -42,6 +42,8 @@ ${link("contactUs", "Kontakt")}
 ${link("termsOfService", "Všeobecné obchodné podmienky")}
 ${link("termsOfServiceMarketplace", "Obchodné podmienky bazára")}
 ${link("dataProtection", "Ochrana osobných údajov")}
+${link("digitalServicesAct", "Informácie v zmysle Aktu o digitálnych službách")}
+${link("cookiePolicy", "Zásady používania cookies")}
 
 ## Optional
 - [Úplný zoznam](${SITE_URL}/llms-full.txt): všetci fotografi a kameramani s mestom, cenou a hodnotením, kategórie, bazár, workshopy a často kladené otázky.

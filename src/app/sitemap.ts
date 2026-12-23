@@ -56,6 +56,8 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: Entry["ch
   { path: "/terms-of-service-marketplace", priority: 0.3, changeFrequency: "yearly" },
   { path: "/data-protection", priority: 0.3, changeFrequency: "yearly" },
   { path: "/website-functionality-compatibility", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/digital-services-act", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/cookie-policy", priority: 0.3, changeFrequency: "yearly" },
 ];
 
 const lastModified = (item: ApiItem) => {

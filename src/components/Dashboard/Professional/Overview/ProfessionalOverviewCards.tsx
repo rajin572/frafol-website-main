@@ -47,7 +47,7 @@ const ProfessionalOverviewCards = async () => {
       id: 3,
       background: "#ffffff",
       /* name: "Earnings", */
-      name: "Zárobky",
+      name: "Zárobky za dokončené",
       icon: <RiMoneyEuroCircleFill className="size-6 text-secondary-color" />,
       count: `${overview?.totalOverallEarnings?.toFixed(2)}€`,
     },

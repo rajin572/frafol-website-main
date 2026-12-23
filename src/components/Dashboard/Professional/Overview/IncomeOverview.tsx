@@ -25,7 +25,8 @@ const IncomeOverview = async ({ year }: { year: number }) => {
           Earning
         </p> */}
         <p className=" text-base-color text-lg sm:text-xl lg:text-2xl font-bold mb-5">
-          Zárobky
+          {/* Earnings from completed orders */}
+          Zárobky za dokončené
         </p>
         <div>
           <YearOption currentYear={currentYear} />

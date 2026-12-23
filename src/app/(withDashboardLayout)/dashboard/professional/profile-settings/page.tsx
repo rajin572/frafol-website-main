@@ -1,4 +1,3 @@
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
 import ProfileSettingsPage from "@/components/Dashboard/User/ProfileSettings/ProfileSettingsPage";
 import TagTypes from "@/helpers/config/TagTypes";
 import { fetchWithAuth } from "@/lib/fetchWraper";
@@ -47,7 +46,6 @@ const page = async ({
   });
   const dataRole = await resRole.json();
   const categories: ICategory[] = dataRole?.data?.categories || [];
-  const towns: ITown[] = dataRole?.data?.towns || [];
 
   const deleteStatus = {
     deleteRequestStatus: myData?.deleteRequestStatus ?? "none",
@@ -61,7 +59,6 @@ const page = async ({
       portfolio={portfolio}
       myData={myData}
       categories={categories}
-      towns={towns}
       deleteStatus={deleteStatus}
     />
   );

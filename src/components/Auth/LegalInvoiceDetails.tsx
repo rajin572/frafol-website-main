@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import ReusableForm from "../ui/Form/ReuseForm";
 import ReuseInput from "../ui/Form/ReuseInput";
 import { slovakPhoneRules } from "@/utils/phone";
@@ -10,8 +10,7 @@ import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 import ReuseDatePicker from "../ui/Form/ReuseDatePicker";
 import dayjs from "dayjs";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
-import ReuseSelect from "../ui/Form/ReuseSelect";
+import TownSelect from "../ui/Form/TownSelect";
 
 const BusinessInputStructure = [
   {
@@ -111,18 +110,13 @@ const AddressInputStructure = [
   },
 ];
 
-const LegalInvoiceDetails = ({ townData }: { townData: ITown[] }) => {
+const LegalInvoiceDetails = () => {
   const router = useRouter();
   const [form] = Form.useForm();
 
   const storedInformation = Cookies.get("information");
 
   const parseData = JSON.parse(storedInformation || "{}");
-
-  const allTownValues = townData?.map((t) => t.name) ?? [];
-  const [selectedTravelTowns, setSelectedTravelTowns] = useState<string[]>(
-    parseData?.travelTowns ?? []
-  );
 
   useEffect(() => {
     form.setFieldsValue({
@@ -141,19 +135,10 @@ const LegalInvoiceDetails = ({ townData }: { townData: ITown[] }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleTravelTownsChange = (values: string[]) => {
-    if (values.includes("__all__")) {
-      setSelectedTravelTowns(allTownValues);
-      form.setFieldValue("travelTowns", allTownValues);
-    } else {
-      setSelectedTravelTowns(values);
-    }
-  };
-
   const onFinish = (values: any) => {
     Cookies.set(
       "information",
-      JSON.stringify({ ...parseData, ...values, travelTowns: selectedTravelTowns }),
+      JSON.stringify({ ...parseData, ...values }),
       { expires: 1 }
     );
     form.resetFields();
@@ -223,8 +208,7 @@ const LegalInvoiceDetails = ({ townData }: { townData: ITown[] }) => {
             rules={input.rules}
           />
         ))}
-        <ReuseSelect
-          showSearch={true}
+        <TownSelect
           name="town"
           // label: "Town/City"
           label="Mesto"
@@ -233,16 +217,10 @@ const LegalInvoiceDetails = ({ townData }: { townData: ITown[] }) => {
           labelClassName="!text-secondary-color !font-semibold"
           // rules: [{ required: true, message: "Please select a town" }]
           rules={[{ required: true, message: "Vyberte mesto" }]}
-          options={
-            townData?.map((town) => ({
-              value: town.name,
-              label: town.name,
-            }))
-          }
         />
-        <ReuseSelect
-          showSearch={true}
+        <TownSelect
           mode="multiple"
+          allowAll
           name="travelTowns"
           // label: "Towns I Can Travel To"
           label="Mestá, do ktorých môžem cestovať"
@@ -252,18 +230,7 @@ const LegalInvoiceDetails = ({ townData }: { townData: ITown[] }) => {
           // rules: [{ required: true, message: "Please select at least one travel town" }]
           rules={[{ required: true, message: "Vyberte aspoň jedno mesto" }]}
           allowClear={true}
-          onChange={handleTravelTownsChange}
           selectClassName="!h-auto !min-h-10"
-          options={[
-            {
-              value: "__all__", // label: "Select All Towns"
-              label: "Vybrať všetky mestá"
-            },
-            ...townData?.map((town) => ({
-              value: town.name,
-              label: town.name,
-            })),
-          ]}
         />
         <div className="flex justify-end items-end w-full mt-5 mb-10">
           <ReuseButton

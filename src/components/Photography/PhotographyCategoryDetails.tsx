@@ -8,7 +8,6 @@ import NoResultFound from "../shared/NoResultFound";
 import BrowseHeader from "../shared/BrowseHeader";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
 import JsonLd from "@/components/seo/JsonLd";
 import { professionalListSchema } from "@/lib/seo/schema";
 import { categoryPath } from "@/utils/categoryPath";
@@ -16,11 +15,9 @@ import { categoryPath } from "@/utils/categoryPath";
 const PhotographyCategoryDetails = ({
   categories,
   data,
-  townData,
 }: {
   categories: any[];
   data: { id: string; title: string | string[]; src: string | string[]; subTitle?: string | string[] };
-  townData: ITown[];
 }) => {
 
   return (
@@ -55,7 +52,7 @@ const PhotographyCategoryDetails = ({
             {/* Back To Categories */}
             Späť na kategórie
           </Link>
-          <PhotographyCategorySeacrhFiltre townData={townData} />
+          <PhotographyCategorySeacrhFiltre />
         </div>
         {categories?.length > 0 ? (
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

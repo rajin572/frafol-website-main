@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 // redirects here when a session is unrecoverable (401/403 refresh failed, or 404).
 export async function GET() {
   // Use a RELATIVE Location so the browser resolves it against the host it actually
-  // requested (e.g. a LAN IP like 10.10.28.44:3000 in dev). Building an absolute URL
+  // requested (e.g. a LAN IP like 10.10.13.68:3000 in dev). Building an absolute URL
   // from `request.url` would bake in the server's own origin (localhost:3000) and
   // redirect there instead.
   const response = new NextResponse(null, {

@@ -69,7 +69,7 @@ const FeaturedProfessionalsCardSlider = ({
 
         // Priority 2: bannerImages (show with introVideo OR alone if no introVideo)
         ...(item?.bannerImages && item?.bannerImages?.length > 0
-            ? item?.bannerImages?.map((img) => ({ type: "image", src: img, alt: "Banner" }))
+            ? item?.bannerImages?.slice(0, 15)?.map((img) => ({ type: "image", src: img, alt: "Banner" }))
             : []),
     ];
 

@@ -15,7 +15,6 @@ import { IProfessional } from "@/types";
 import PaginationSection from "../shared/PaginationSection";
 import NoResultFound from "../shared/NoResultFound";
 import PhotographyCategorySeacrhFiltre from "../Photography/PhotographyCategorySeacrhFiltre";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
 import { getProfessionalsListCopy } from "@/utils/professionalsCopy";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -62,18 +61,6 @@ const AllProfessionals = async ({ searchParams }: { searchParams: any }) => {
   const data = await res.json();
   const totalData = data?.data?.meta?.total;
   const professionals: IProfessional[] = data?.data?.result;
-
-  const Townres = await fetchWithAuth(
-    `/town`,
-    {
-      next: {
-        tags: [TagTypes.town],
-      },
-    }
-  );
-
-  const Tdata = await Townres.json();
-  const townData: ITown[] = Tdata?.data || [];
 
   // Which tab is on: the same links the navbar and home page already use.
   const activeView = role || (type ? "recommended" : "all");
@@ -128,7 +115,7 @@ const AllProfessionals = async ({ searchParams }: { searchParams: any }) => {
             </ul>
           </nav>
 
-          <PhotographyCategorySeacrhFiltre townData={townData} />
+          <PhotographyCategorySeacrhFiltre />
         </div>
 
         {professionals?.length > 0 ? (

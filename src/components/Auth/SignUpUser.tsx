@@ -18,8 +18,7 @@ import { useState } from "react";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import { registerUser } from "@/services/AuthService";
 import ReuseDatePicker from "../ui/Form/ReuseDatePicker";
-import ReuseSelect from "../ui/Form/ReuseSelect";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
+import TownSelect from "../ui/Form/TownSelect";
 import { markOtpSent } from "@/hook/useOtpCooldown";
 import { slovakPhoneRules } from "@/utils/phone";
 
@@ -277,7 +276,7 @@ const passwordInputStructure = [
   },
 ];
 
-const SignUpUser = ({ townData }: { townData: ITown[] }) => {
+const SignUpUser = () => {
   const router = useRouter();
   const [form] = Form.useForm();
 
@@ -376,8 +375,7 @@ const SignUpUser = ({ townData }: { townData: ITown[] }) => {
               rules={input.rules}
             />
           ))}
-        <ReuseSelect
-          showSearch={true}
+        <TownSelect
           name="town"
           // label: "Town/City"
           label="Mesto"
@@ -386,12 +384,6 @@ const SignUpUser = ({ townData }: { townData: ITown[] }) => {
           labelClassName="!text-secondary-color !font-semibold"
           // rules: [{ required: true, message: "Please select your town" }]
           rules={[{ required: true, message: "Vyberte, prosím, mesto" }]}
-          options={
-            townData?.map((town) => ({
-              value: town.name,
-              label: town.name,
-            }))
-          }
         />
 
         <ReuseDatePicker

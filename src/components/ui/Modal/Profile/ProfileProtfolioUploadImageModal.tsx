@@ -13,14 +13,22 @@ interface ProfileProtfolioUploadImageModalProps {
   isModalVisible: boolean;
   handleCancel: () => void;
   type?: string;
+  // Banner photos already uploaded (the profile may hold at most MAX_BANNER_IMAGES).
+  existingCount?: number;
 }
+
+export const MAX_BANNER_IMAGES = 15;
 
 const ProfileProtfolioUploadImageModal: React.FC<
   ProfileProtfolioUploadImageModalProps
-> = ({ isModalVisible, handleCancel, type }) => {
+> = ({ isModalVisible, handleCancel, type, existingCount = 0 }) => {
   const [form] = Form.useForm();
   // For the gallery ("both") uploader: pick whether to upload photos or a video.
   const [mediaType, setMediaType] = useState<"image" | "video">("image");
+
+  // Photos that can still be added: 10 per upload, 15 banner photos in total.
+  const isBanner = type !== "both" && type !== "video";
+  const photoLimit = isBanner ? Math.max(Math.min(10, MAX_BANNER_IMAGES - existingCount), 1) : 10;
 
   // Whether the current upload should behave as a (single) video upload.
   const isVideoUpload = type === "both" ? mediaType === "video" : type === "video";
@@ -140,10 +148,10 @@ const ProfileProtfolioUploadImageModal: React.FC<
             // Remount when switching photo/video so the upload UI resets cleanly.
             key={isVideoUpload ? "video" : "image"}
             name="image"
-            buttonText={isVideoUpload ? "Nahrať video (max. 100 MB)" : type === "both" ? "Nahrať maximálne 10 fotografií naraz" : "Nahrať maximálne 10 fotografií"}
+            buttonText={isVideoUpload ? "Nahrať video (max. 100 MB)" : type === "both" ? "Nahrať maximálne 10 fotografií naraz" : `Nahrať maximálne ${photoLimit} fotografií`}
             label={isVideoUpload ? "Video" : "Fotografia"}
             labelClassName="!font-semibold"
-            maxCount={isVideoUpload ? 1 : 10}
+            maxCount={isVideoUpload ? 1 : photoLimit}
             accept={isVideoUpload ? "video/*" : "image/*"}
             multiple={isVideoUpload ? false : true}
             rules={[{ required: true, message: isVideoUpload ? "Vyberte video" : "Vyberte fotografiu" }]}

@@ -72,7 +72,9 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   // Controlled, so it can be closed after a click on a notification. It opens on hover, and on a phone
   // nothing "un-hovers" after the tap: the list used to stay open on top of the page that was opened.
-  const [notificationOpen, setNotificationOpen] = useState(false);
+  // Which copy of the icons (desktop / bar / menu) has the notification list open. The icons are
+  // rendered more than once, so a plain boolean opened every copy at the same time.
+  const [notificationOpen, setNotificationOpen] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [height, setHeight] = useState(0);
@@ -121,7 +123,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
 
   // Page change (client navigation) → pick up notifications and messages that arrived meanwhile.
   useEffect(() => {
-    setNotificationOpen(false); // the list belongs to the page it was opened on
+    setNotificationOpen(null); // the list belongs to the page it was opened on
     if (!token) return;
     refreshNotifications(true);
     refreshMessageCount();
@@ -200,7 +202,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
         {allNotifications?.sort((a, b) => new Date(b?.createdAt).getTime() - new Date(a?.createdAt).getTime())?.slice(0, 6)?.map((notification: INotification) => (
           <Link
             href={getNotificationRedirectUrl(notification, userData?.role)}
-            onClick={() => setNotificationOpen(false)}
+            onClick={() => setNotificationOpen(null)}
             className={`block rounded-xl p-2.5 transition duration-200 hover:bg-background-color ${notification?.isRead ? "" : "bg-secondary-color/[0.04]"}`}
             key={notification?._id}
           >
@@ -229,7 +231,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
       <div className="border-t border-base-color/10 p-3">
         <Link
           href={`/notifications`}
-          onClick={() => setNotificationOpen(false)}
+          onClick={() => setNotificationOpen(null)}
           className="flex w-full items-center justify-center gap-2 rounded-full !bg-secondary-color py-2 text-sm font-bold !text-primary-color transition hover:opacity-90"
         >
           Zobraziť viac <ArrowRight className="size-4" />
@@ -339,7 +341,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
   };
 
   // Message / bell / cart / avatar. Same on desktop and mobile.
-  const userIcons = (
+  const renderUserIcons = (slot: string) => (
     <div className="flex items-center gap-2 sm:gap-2.5">
       <Link href="/message" onClick={handleResetMessage} aria-label="Správy" className={iconButtonClass}>
         <AiFillMessage className="text-xl" />
@@ -352,9 +354,9 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
         // either side of it and ran off the screen. There it is pinned to both screen edges instead.
         rootClassName="max-sm:left-4! max-sm:right-4! max-sm:w-auto!"
         trigger={["hover"]}
-        open={notificationOpen}
+        open={notificationOpen === slot}
         onOpenChange={(open) => {
-          setNotificationOpen(open);
+          setNotificationOpen(open ? slot : null);
           if (open) refreshNotifications(false);
           handleResetNotification();
         }}
@@ -442,7 +444,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
           <div className="hidden items-center gap-3 lg:flex">
             {userData?.email ? (
               <>
-                {userIcons}
+                {renderUserIcons("desktop")}
                 <button
                   type="button"
                   onClick={handleLogOut}
@@ -479,7 +481,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
 
           {/* Mobile right side */}
           <div className="flex select-none items-center gap-2 lg:hidden">
-            {userData?.email && <div className="hidden min-[420px]:block">{userIcons}</div>}
+            {userData?.email && <div className="hidden min-[420px]:block">{renderUserIcons("bar")}</div>}
             <button
               type="button"
               aria-label={mobileMenuOpen ? "Zavrieť menu" : "Otvoriť menu"}
@@ -506,7 +508,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
         <Container>
           <div className="flex flex-col gap-1.5 border-t border-white/15 py-4">
             {/* Very small phones: the icons live in the menu instead of the bar */}
-            {userData?.email && <div className="mb-2 flex justify-center min-[420px]:hidden">{userIcons}</div>}
+            {userData?.email && <div className="mb-2 flex justify-center min-[420px]:hidden">{renderUserIcons("menu")}</div>}
             {NavItems.map((navItem) => {
               const active = isActiveRoute(path, navItem.route);
               return (

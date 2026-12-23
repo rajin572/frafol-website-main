@@ -7,7 +7,6 @@ import { categoryMetadata, categorySchemas } from "@/lib/seo/category";
 import PhotographyCategoryDetails from "@/components/Photography/PhotographyCategoryDetails";
 import { fetchWithAuth } from "@/lib/fetchWraper";
 import TagTypes from "@/helpers/config/TagTypes";
-import { ITown } from "@/app/(Auth)/sign-up/professional/legal-invoice/page";
 
 // Title, description, canonical URL and Open Graph of the category (see src/lib/seo/category.ts).
 export async function generateMetadata({
@@ -68,21 +67,10 @@ const PhotographyCategoryDetailsPage = async ({
   console.log(resdata);
 
 
-  const Townres = await fetchWithAuth(
-    `/town`,
-    {
-      next: {
-        tags: [TagTypes.town],
-      },
-    }
-  );
-
-  const Tdata = await Townres.json();
-  const townData: ITown[] = Tdata?.data || [];
   return (
     <div>
       <JsonLd data={categorySchemas("photography", id, paramsData)} />
-      <PhotographyCategoryDetails categories={categories} data={data} townData={townData} />
+      <PhotographyCategoryDetails categories={categories} data={data} />
     </div>
   );
 };

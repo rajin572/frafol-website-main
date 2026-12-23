@@ -100,6 +100,18 @@ export const PAGE_SEO = {
     description:
       "Informácie o fungovaní platformy Frafol a o podporovaných prehliadačoch a zariadeniach.",
   },
+  digitalServicesAct: {
+    path: "/digital-services-act",
+    title: "Informácie v zmysle Aktu o digitálnych službách | Frafol",
+    description:
+      "Informácie platformy Frafol v zmysle Aktu o digitálnych službách (DSA).",
+  },
+  cookiePolicy: {
+    path: "/cookie-policy",
+    title: "Zásady používania cookies | Frafol",
+    description:
+      "Ako platforma Frafol používa súbory cookies a ako môžete ich používanie nastaviť.",
+  },
 } as const;
 
 export type PageSeoKey = keyof typeof PAGE_SEO;
