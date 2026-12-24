@@ -1,44 +1,45 @@
 // SEO title + meta description of every fixed public page, in one place for the client's review.
-// Titles are the existing ones (already approved). Descriptions are new and still need the
-// client's review in the translation sheet (copy: seo/meta-texts.md).
+// Home, photography, videography, marketplace, forums and workshops: texts from the SEO team's
+// "Meta Information" sheet. The other descriptions still need the client's review (copy: seo/meta-texts.md).
 import type { Metadata } from "next";
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMetadata } from "./site";
+import { pageMetadata } from "./site";
 
 export const PAGE_SEO = {
   home: {
     path: "/",
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    title: "Fotograf a kameraman na Slovensku | Frafol",
+    description:
+      "Hľadáte fotografa alebo kameramana na svadbu, rodinné fotenie, portrét či firemné video? Prezrite si portfóliá tvorcov z celého Slovenska a objednajte si ich.",
   },
   photography: {
     path: "/photography",
-    title: "Fotografi na Slovensku – Vyberte si fotografa | Frafol",
+    title: "Fotograf na Slovensku – svadba, rodina, portrét | Frafol",
     description:
-      "Vyberte si kategóriu fotenia, napríklad svadbu, rodinu, portrét či podujatie, a nájdite overeného fotografa z celého Slovenska s portfóliom a cenami.",
+      "Nájdite fotografa na Slovensku na svadbu, rodinné a detské fotenie, portréty, produkty či eventy. Prezrite si portfóliá a ceny tvorcov a objednajte si fotenie.",
   },
   videography: {
     path: "/videography",
-    title: "Natáčanie videa – Video služby a kategórie | Frafol",
+    title: "Kameraman na Slovensku – svadobné a firemné video | Frafol",
     description:
-      "Vyberte si kategóriu natáčania, napríklad svadobné video, podujatie či reklamu, a nájdite overeného kameramana z celého Slovenska s portfóliom a cenami.",
+      "Nájdite kameramana na Slovensku na svadobné video, záznam podujatia, reklamu či video na sociálne siete. Porovnajte portfóliá a ceny a objednajte si natáčanie.",
   },
   marketplace: {
     path: "/marketplace",
-    title: "Bazár foto a video techniky | Frafol",
+    title: "Foto bazár – fotoaparáty, objektívy, videotechnika | Frafol",
     description:
-      "Kúpte alebo predajte fotoaparáty, objektívy, drony a ďalšiu foto a video techniku od fotografov a kameramanov na Slovensku.",
+      "Foto bazár pre fotografov a kameramanov. Prezrite si ponuky fotoaparátov, objektívov, audiotechniky a príslušenstva a kúpte techniku priamo od tvorcov.",
   },
   workshops: {
     path: "/workshops",
-    title: "Kurzy fotografie a videa – Workshopy | Frafol",
+    title: "Fotografické kurzy a video workshopy | Frafol",
     description:
-      "Prihláste sa na kurzy a workshopy fotografie a videa od skúsených fotografov a kameramanov. Termíny, miesta a ceny na jednom mieste.",
+      "Rozvíjajte svoje zručnosti vo fotografovaní a natáčaní. Objavte praktické fotografické kurzy a video workshopy vedené fotografmi a kameramanmi z praxe.",
   },
   forums: {
     path: "/forums",
-    title: "Fórum fotografov a kameramanov | Frafol",
+    title: "Fórum pre fotografov a kameramanov | Frafol",
     description:
-      "Prepojte sa s inými fotografmi a kameramanmi na diskusiu o príslušenství, technikách a ďalších témach.",
+      "Diskutujte o fotografovaní, natáčaní, fototechnike a pracovných skúsenostiach. Pýtajte sa, zdieľajte rady a učte sa od fotografov a kameramanov zo Slovenska.",
   },
   aboutUs: {
     path: "/about-us",

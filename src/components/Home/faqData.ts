@@ -64,7 +64,7 @@ export const professionalsAccordions = [
   {
     /* title: "How much does it cost to use Frafol?" */
     title: "Koľko stojí používanie platformy Frafol?",
-    content: "Registrácia a vytvorenie profilu sú bezplatné. Frafol vám z ceny vašej služby nestrháva províziu. Servisný poplatok hradí klient navyše k cene objednávky.",
+    content: "Registrácia a vytvorenie profilu sú bezplatné. Frafol vám z ceny vašej služby nestrháva províziu. Servisný poplatok sa pripočíta k vašej cene a hradí ho klient. V cene, ktorú klient vidí, je už zahrnutý.",
   },
   {
     /* title: "Can I set my own prices and packages?" */
