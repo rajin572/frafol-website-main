@@ -29,6 +29,7 @@ const AuthSectionTemplate = ({
           src={imageScr}
           alt="Auth Background"
           width={2000}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           height={2000}
           className="hidden lg:block w-1/3 h-screen fixed top-0  object-cover"
         />

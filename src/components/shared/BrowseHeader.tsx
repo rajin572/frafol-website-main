@@ -53,7 +53,8 @@ const BrowseHeader = ({ title, description, image, back, children }: BrowseHeade
         src={image}
         alt=""
         fill
-        priority
+        preload
+        fetchPriority="high"
         placeholder={typeof image === "string" ? "empty" : "blur"}
         sizes="100vw"
         className="-z-10 object-cover"

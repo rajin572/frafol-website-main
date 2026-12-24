@@ -25,6 +25,7 @@ const SectionBanner: React.FC<SectionBannerProps> = ({
       <motion.div className="relative h-[55vh] object-cover  hidden md:flex items-center justify-center select-none">
         <Image
           width={2000}
+          sizes="100vw"
           height={2000}
           src={image}
           alt="banner-image"

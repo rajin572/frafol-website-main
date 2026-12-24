@@ -27,6 +27,7 @@ const CartCard = ({ product }: { product: IGear }) => {
           }
           alt="product"
           width={240}
+          sizes="112px"
           height={240}
           className="size-24 sm:size-28 shrink-0 object-cover rounded-lg"
           quality={75}

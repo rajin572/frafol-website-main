@@ -255,6 +255,7 @@ const GearMarketPlaceEditNewGear = ({
                     className="w-[100px] h-[100px] object-cover"
                     alt={`gear-image-${index}`}
                     width={1000}
+                    sizes="100px"
                     height={1000}
                   />
                   <MdDelete

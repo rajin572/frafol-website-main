@@ -542,6 +542,7 @@ const EditProfile = ({ myData, categories }: { myData: IProfile, categories?: IC
             <div className="relative">
               <Image
                 width={1000}
+                sizes="160px"
                 height={1000}
                 className="h-40 w-40 relative rounded-full border border-secondary-color object-contain"
                 src={getMediaUrl(imageUrl)}

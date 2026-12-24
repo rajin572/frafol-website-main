@@ -265,6 +265,7 @@ const ConversationMessage = ({
                 <div className="relative shrink-0">
                   <Image
                     width={2000}
+                    sizes="48px"
                     height={2000}
                     priority={true}
                     fetchPriority="high"

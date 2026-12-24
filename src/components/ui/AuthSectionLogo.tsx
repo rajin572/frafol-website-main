@@ -20,6 +20,7 @@ const AuthSectionLogo = ({
             src={AllImages.logo}
             alt="Frafol Logo"
             width={1000}
+            sizes="160px"
             height={1000}
             className="w-40 h-auto"
           />

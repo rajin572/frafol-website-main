@@ -413,7 +413,7 @@ const Navbar = ({ notifications }: { notifications: INotification[] }) => {
               width={1000}
               height={315}
               sizes="160px"
-              priority
+              loading="eager"
               className="h-10 w-auto"
             />
           </Link>

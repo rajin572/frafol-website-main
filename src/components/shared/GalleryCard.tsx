@@ -2,10 +2,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getMediaUrl } from "@/utils/mediaUrl";
 import { cn } from "@/lib/utils";
-import { Image as AntdImage } from "antd";
-import Image from "next/image";
+import dynamic from "next/dynamic";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
+
+const PhotoPreview = dynamic(() => import("../ui/PhotoPreview"));
 
 interface GalleryCardProps {
   gallery: any;
@@ -53,6 +55,8 @@ const GalleryCard = ({
     };
   }, []);
 
+  const photo = arrayOfImages ? getMediaUrl(gallery) : getMediaUrl(gallery?.image);
+
   const content = (
     <div
       ref={boxRef}
@@ -64,8 +68,12 @@ const GalleryCard = ({
       style={!loaded ? { aspectRatio: PLACEHOLDER_RATIOS[index % PLACEHOLDER_RATIOS.length] } : undefined}
     >
       {photoView ? (
-        <AntdImage
-          src={arrayOfImages ? getMediaUrl(gallery) : getMediaUrl(gallery?.image)}
+        <PhotoPreview
+          // Grid: a resized copy (1080px). Full-screen preview, or when the optimiser fails: the original.
+          src={photo ? getImageProps({ src: photo, alt: "", width: 540, height: 540 }).props.src : photo}
+          fallback={photo}
+          preview={{ src: photo }}
+          loading="lazy"
           alt={gallery?.name ? gallery?.name : gallery || "gallery Image"}
           className="w-full h-full object-cover rounded-lg"
         />
@@ -74,7 +82,7 @@ const GalleryCard = ({
           width={2000}
           height={2000}
           sizes="(min-width: 1024px) 33vw, (min-width: 600px) 50vw, 100vw"
-          src={arrayOfImages ? getMediaUrl(gallery) : getMediaUrl(gallery?.image)}
+          src={photo}
           alt={gallery?.name ? gallery?.name : gallery?.name || "gallery Image"}
           className="w-full h-full object-cover rounded-lg"
         />

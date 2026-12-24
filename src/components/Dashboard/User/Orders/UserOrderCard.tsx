@@ -143,6 +143,7 @@ const UserOrderCard = ({
                   : AllImages.dummyProfile
               }
               width={1000}
+              sizes="24px"
               height={1000}
               className="w-6 h-6 rounded-full object-cover border border-secondary-color"
               alt="user"

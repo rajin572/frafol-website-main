@@ -8,7 +8,8 @@ import { AllImages } from "../../../public/assets/AllImages";
 // Everything is positioned in % of one aspect-ratio box, so the same scene scales from phone to desktop.
 // Animations live in globals.css (hero-*) and switch off with prefers-reduced-motion. The entrance
 // animations are CSS too, so the characters and photos show on first paint, not after the JS loads.
-// The framed photo is the LCP image: it is `priority` and never starts hidden.
+// The framed photo is the LCP image: it is the only image with `preload` + `fetchPriority="high"`
+// (in Next 16 `priority` no longer sets the fetch priority) and never starts hidden.
 
 const Corner = ({ className }: { className: string }) => (
   <span aria-hidden className={`absolute size-5 sm:size-7 border-white/90 ${className}`} />
@@ -24,7 +25,8 @@ export default function HeroStage() {
             src={AllImages.herobanner}
             alt="Fotografka s fotoaparátom"
             fill
-            priority
+            preload
+            fetchPriority="high"
             placeholder="blur"
             sizes="(min-width: 1024px) 370px, 58vw"
             className="object-cover object-[60%_center]"
@@ -66,7 +68,7 @@ export default function HeroStage() {
           style={{ "--hero-tilt": "-8deg" } as React.CSSProperties}
         >
           <div className="relative aspect-square overflow-hidden rounded-lg">
-            <Image src={AllImages.aboutUs2} alt="Fotenie v ateliéri" fill loading="eager" placeholder="blur" sizes="150px" className="object-cover" />
+            <Image src={AllImages.aboutUs2} alt="Fotenie v ateliéri" fill placeholder="blur" sizes="150px" className="object-cover" />
           </div>
           <p className="py-1.5 text-center text-[11px] font-bold text-base-color">Fotenie</p>
         </div>
@@ -78,7 +80,7 @@ export default function HeroStage() {
           style={{ "--hero-tilt": "7deg" } as React.CSSProperties}
         >
           <div className="relative aspect-square overflow-hidden rounded-lg">
-            <Image src={AllImages.heroVideographer} alt="Kameraman pri natáčaní" fill loading="eager" placeholder="blur" sizes="140px" className="object-cover" />
+            <Image src={AllImages.heroVideographer} alt="Kameraman pri natáčaní" fill placeholder="blur" sizes="140px" className="object-cover" />
           </div>
           <p className="py-1.5 text-center text-[11px] font-bold text-base-color">Natáčanie</p>
         </div>
@@ -89,7 +91,7 @@ export default function HeroStage() {
         <div className="block h-full w-full">
           <span aria-hidden className="absolute -bottom-1 left-1/2 h-3 w-[80%] -translate-x-1/2 rounded-full bg-black/15 blur-[3px]" />
           <div className="hero-bob relative h-full w-full">
-            <Image src={AllImages.girl} alt="Fotografka" fill priority sizes="(min-width: 1024px) 190px, 30vw" className="object-contain drop-shadow-lg" />
+            <Image src={AllImages.girl} alt="Fotografka" fill loading="eager" sizes="(min-width: 1024px) 190px, 30vw" className="object-contain drop-shadow-lg" />
             {/* Flash at the lens */}
             <span
               aria-hidden
@@ -104,7 +106,7 @@ export default function HeroStage() {
         <div className="block h-full w-full">
           <span aria-hidden className="absolute -bottom-1 left-1/2 h-3 w-[80%] -translate-x-1/2 rounded-full bg-black/15 blur-[3px]" />
           <div className="hero-bob-delayed relative h-full w-full">
-            <Image src={AllImages.male} alt="Kameraman" fill priority sizes="(min-width: 1024px) 190px, 30vw" className="object-contain drop-shadow-lg" />
+            <Image src={AllImages.male} alt="Kameraman" fill loading="eager" sizes="(min-width: 1024px) 190px, 30vw" className="object-contain drop-shadow-lg" />
             {/* Recording waves out of the lens */}
             <span aria-hidden className="hero-rec-wave pointer-events-none absolute left-[8%] top-[19.5%] size-10 sm:size-14 rounded-full border-2 border-secondary-color/70" />
             <span aria-hidden className="hero-rec-wave-delayed pointer-events-none absolute left-[8%] top-[19.5%] size-10 sm:size-14 rounded-full border-2 border-secondary-color/70" />

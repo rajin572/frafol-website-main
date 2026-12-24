@@ -4,10 +4,10 @@ import dummyCover from "./images/defaultCover.png";
 import dummyProfile from "./images/dummyProfile.jpg";
 import batch from "./images/batch.png";
 
-import joinFrafol from "./images/joinFrafol.png";
+import joinFrafol from "./images/joinFrafol.webp";
 import signupuser from "./images/signup-user.jpg";
 import chooseRole from "./images/chooseRole.jpg";
-import personalInfo from "./images/personalInfo.png";
+import personalInfo from "./images/personalInfo.webp";
 import signUpSpecialization from "./images/signUp-specialization.jpg";
 import legalInvoice from "./images/legal-invoice.jpg";
 import reviewDetails from "./images/review-details.jpg";
@@ -22,9 +22,9 @@ import girl from "./images/female.png";
 import aboutusStory from "./images/aboutusStory.jpeg";
 import aboutUsBrife from "./images/aboutUsBrife.jpeg";
 import aboutusSubscription from "./images/aboutusSubscription.jpeg";
-import marketBanner from "./images/marketBanner.png";
-import workspaceBanner from "./images/workspaceBanner.png";
-import forum from "./images/forum.png";
+import marketBanner from "./images/marketBanner.webp";
+import workspaceBanner from "./images/workspaceBanner.webp";
+import forum from "./images/forum.webp";
 
 import heyFafol1 from "./images/heyFafol1.png";
 import heyFafol2 from "./images/heyFafol2.png";

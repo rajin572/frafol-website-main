@@ -28,6 +28,7 @@ const UserGearOrderCard = ({
         }
         alt={data?.gearMarketplaceId?.name || "Product Image"}
         width={1000}
+        sizes="112px"
         height={1000}
         className="w-28 h-28 object-cover rounded"
       />

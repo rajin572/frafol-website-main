@@ -88,6 +88,7 @@ const SignIn = () => {
             <Image
               src={AllImages.logo}
               width={500}
+              sizes="320px"
               height={500}
               className="w-80 mx-auto"
               alt="logo"

@@ -3,8 +3,8 @@ import { getMediaUrl } from "@/utils/mediaUrl";
 import { ITestimonial } from "@/types/testimonial.type";
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import React, { useState } from "react";
-import { Modal } from "antd";
 import { MdClose } from "react-icons/md";
 import { Quote } from "lucide-react";
 import { AllImages } from "../../../public/assets/AllImages";
@@ -12,6 +12,9 @@ import { AllImages } from "../../../public/assets/AllImages";
 interface TestimonialCardProps {
   testimonial: ITestimonial;
 }
+
+// Only needed for "Zobraziť viac": its code is loaded when a review is opened.
+const Modal = dynamic(() => import("antd/es/modal"), { ssr: false });
 
 const CHAR_LIMIT = 100;
 
@@ -46,6 +49,7 @@ const AuthorLink = ({
 
 const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalMounted, setIsModalMounted] = useState(false);
   console.log(testimonial)
   const text = testimonial?.text || "";
   const isLong = text.length > CHAR_LIMIT;
@@ -77,7 +81,10 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
           {previewText}
           {isLong && (
             <button
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => {
+                setIsModalMounted(true);
+                setIsModalOpen(true);
+              }}
               className="ml-1 text-secondary-color font-semibold hover:underline cursor-pointer"
             >
               Zobraziť viac
@@ -103,7 +110,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
         </AuthorLink>
       </div>
 
-      <Modal
+      {isModalMounted && <Modal
         open={isModalOpen}
         onCancel={() => setIsModalOpen(false)}
         footer={null}
@@ -133,7 +140,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
             {text}
           </p>
         </div>
-      </Modal>
+      </Modal>}
     </>
   );
 };

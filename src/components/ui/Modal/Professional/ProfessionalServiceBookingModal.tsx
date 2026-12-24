@@ -110,6 +110,7 @@ const ProfessionalServiceBookingModal: React.FC<
         <div className="relative">
           <Image
             width={1000}
+            sizes="(min-width: 1024px) 800px, 100vw"
             height={1000}
             src={
               packageData?.thumbnailImage

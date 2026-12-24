@@ -126,6 +126,7 @@ const ConversationSendMessage = ({
                     // Render image thumbnail if it's an image
                     <Image
                       width={1000}
+                      sizes="64px"
                       height={1000}
                       src={getMediaUrl(fileUrl) || AllImages?.dummyCover?.src}
                       alt={fileName}

@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import Container from "../ui/Container";
-import * as motion from "motion/react-client";
 import FAQGenerate from "./FAQGenerate";
 import SectionHeader from "../ui/SectionHeader";
 import { Mail } from "lucide-react";
@@ -14,11 +13,8 @@ const FAQ = () => {
 
 
   return (
-    <motion.section
+    <section
       id="faq"
-      // initial={{ opacity: 0 }}
-      // whileInView={{ opacity: 1 }}
-      // transition={{ duration: 0.1 }}
       className="bg-white py-20 sm:py-24"
     >
       <Container>
@@ -83,7 +79,7 @@ const FAQ = () => {
           </div>
         </div>
       </Container>
-    </motion.section>
+    </section>
   );
 };
 

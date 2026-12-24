@@ -139,6 +139,7 @@ const RegisterWrokshopModal: React.FC<RegisterWrokshopModalProps<any>> = ({
                 <div>
                     <Image
                         width={1000}
+                        sizes="(min-width: 1024px) 800px, 100vw"
                         height={1000}
                         src={currentRecord?.image ? getMediaUrl(currentRecord?.image) : AllImages?.dummyCover}
                         alt="workspace"
@@ -154,6 +155,7 @@ const RegisterWrokshopModal: React.FC<RegisterWrokshopModalProps<any>> = ({
                         <div className="flex items-center gap-2 mt-3">
                             <Image
                                 width={1000}
+                                sizes="32px"
                                 height={1000}
                                 src={
                                     currentRecord?.authorId?.profileImage

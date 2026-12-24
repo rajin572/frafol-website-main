@@ -8,14 +8,17 @@ import ReusableForm from "../ui/Form/ReuseForm";
 import ReuseInput from "../ui/Form/ReuseInput";
 import ReuseButton from "../ui/Button/ReuseButton";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import ReportModal from "../ui/Modal/ReportModal";
 import { FaYoutube } from "react-icons/fa6";
 import { Checkbox, Form } from "antd";
 import tryCatchWrapper from "@/utils/tryCatchWrapper";
 import { subscribe } from "@/services/Others/OthersApi";
-import FeedbackModal from "../ui/Modal/FeedbackModal";
 import { useGetUserData } from "@/context/useGetUserData";
+
+// The footer is on every page: the code of its two modals is only loaded when one is opened.
+const ReportModal = dynamic(() => import("../ui/Modal/ReportModal"), { ssr: false });
+const FeedbackModal = dynamic(() => import("../ui/Modal/FeedbackModal"), { ssr: false });
 
 const socials = [
   { href: "https://www.facebook.com/people/Frafol/61582695734917", label: "Facebook", icon: FaFacebookF },
@@ -35,12 +38,16 @@ export default function Footer() {
   const user = useGetUserData();
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
+  // Mounted on the first opening and kept after that (closing animation, typed text).
+  const [mountedModals, setMountedModals] = useState({ report: false, feedback: false });
 
   const showReportModal = () => {
+    setMountedModals((prev) => ({ ...prev, report: true }));
     setIsReportModalOpen(true);
   };
 
   const showFeedbackModal = () => {
+    setMountedModals((prev) => ({ ...prev, feedback: true }));
     setIsFeedbackModalOpen(true);
   };
 
@@ -239,16 +246,20 @@ export default function Footer() {
           </div>
         </Container>
       </footer>
-      <ReportModal
-        isReportModalVisible={isReportModalOpen}
-        handleCancel={hancleCancel}
-        /* description="Something went wrong? Please let us know." */
-        description="FORMULÁRA PRE NAHLÁSENIE NEZÁKONNÉHO OBSAHU"
-      />
-      <FeedbackModal
-        isFeedbackModalVisible={isFeedbackModalOpen}
-        handleCancel={hancleCancel}
-      />
+      {mountedModals.report && (
+        <ReportModal
+          isReportModalVisible={isReportModalOpen}
+          handleCancel={hancleCancel}
+          /* description="Something went wrong? Please let us know." */
+          description="FORMULÁRA PRE NAHLÁSENIE NEZÁKONNÉHO OBSAHU"
+        />
+      )}
+      {mountedModals.feedback && (
+        <FeedbackModal
+          isFeedbackModalVisible={isFeedbackModalOpen}
+          handleCancel={hancleCancel}
+        />
+      )}
     </div>
   );
 }

@@ -78,6 +78,7 @@ const UserWorkshopPage = ({
           >
             <Image
               width={1000}
+              sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               height={1000}
               src={
                 workshop?.workshop?.image
@@ -111,6 +112,7 @@ const UserWorkshopPage = ({
               <div className="flex items-center gap-2 mt-3">
                 <Image
                   width={1000}
+                  sizes="32px"
                   height={1000}
                   src={
                     workshop?.workshop?.authorId?.profileImage
