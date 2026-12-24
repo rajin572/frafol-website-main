@@ -26,7 +26,7 @@ const ExploreVideographyCategory = ({
           variant="secondary"
         >
           {/* See All Categories */}
-          Zobraziť všetky kategórie
+          Zobraziť všetky video služby
         </ReuseButton>
       </div>
     </div>

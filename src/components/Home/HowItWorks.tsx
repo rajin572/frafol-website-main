@@ -3,34 +3,41 @@ import { CalendarCheck, Camera, Download, Search } from "lucide-react";
 import Container from "../ui/Container";
 import SectionHeader from "../ui/SectionHeader";
 
-// Also sent to search engines as HowTo JSON-LD (home page).
+// Heading, intro and steps are also sent to search engines as HowTo JSON-LD (home page).
+export const howItWorksHeading = {
+  /* title: "How It Works" */
+  title: "Ako si objednať fotenie alebo natáčanie",
+  /* description: "Frafol makes it easy to find and hire the perfect photographer or videographer for your project." */
+  description: "Od výberu tvorcu až po prevzatie hotových fotografií alebo videa – v štyroch krokoch.",
+};
+
 export const howItWorksSteps = [
   {
     /* name: "Search" */
-    name: "Hľadať",
+    name: "Vyhľadajte tvorcu",
     /* description: "Browse through our collection of photographers and videographers or use our search to find the perfect match." */
-    description: "Široký výber fotografov a kameramanov s portfóliami, ponukami a službami na rôzne príležitosti.",
+    description: "Vyberte si službu a prezrite si portfóliá fotografov a kameramanov.",
     icon: Search,
   },
   {
     /* name: "Book" */
-    name: "Rezervovať",
+    name: "Dohodnite si termín",
     /* description: "Schedule a meeting, discuss your project details and confirm your booking with your chosen professional." */
-    description: "Jednoduché objednanie fotenia alebo natáčania s možnosťou dohodnúť všetky detaily priamo s tvorcom.",
+    description: "Vyberte si tvorcu a dohodnite si cenu, miesto a podrobnosti fotenia alebo natáčania.",
     icon: CalendarCheck,
   },
   {
     /* name: "Shoot" */
     name: "Fotenie alebo natáčanie",
     /* description: "Meet with your professional and let them capture amazing images or videos for your project." */
-    description: "Realizácia fotenia či natáčania podľa dohodnutých predstáv, termínu a požiadaviek.",
+    description: "Tvorca realizuje fotenie či natáčanie podľa dohodnutých podmienok.",
     icon: Camera,
   },
   {
     /* name: "Receive" */
-    name: "Prevziať",
+    name: "Prevezmite fotografie alebo video",
     /* description: "Get your edited photos or videos and provide feedback on your experience with the professional." */
-    description: "Odovzdanie upravených fotografií alebo videí a možnosť podeliť sa o skúsenosť prostredníctvom hodnotenia.",
+    description: "Prevezmite hotové fotografie či video a podeľte sa o svoju skúsenosť.",
     icon: Download,
   },
 ];
@@ -42,10 +49,9 @@ const HowItWorks = () => {
       <Container>
         <SectionHeader
           tone="dark"
-          /* title="How It Works" */
-          title="Ako to funguje"
-          /* description="Frafol makes it easy to find and hire the perfect photographer or videographer for your project." */
-          description="Od výberu fotografa či kameramana až po hotové fotografie a videá. Všetko jednoducho na jednom mieste."
+          as="h2"
+          title={howItWorksHeading.title}
+          description={howItWorksHeading.description}
         />
 
         {/* Steps sit directly on the dark background: no cards, borders or backgrounds of their own. */}

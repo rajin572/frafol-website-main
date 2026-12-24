@@ -45,8 +45,8 @@ const page = async ({
       {/* description="Connect with other photographers and videographers to discuss gear, techniques, and more." */}
       <BrowseHeader
         image={AllImages?.forum}
-        title="Komunitná diskusia"
-        description="Prepojte sa s inými fotografmi a kameramanmi na diskusiu o príslušenství, technikách a ďalších témach."
+        title="Fórum fotografov a kameramanov"
+        description="Diskutujte o fotografovaní, natáčaní, fototechnike a pracovných skúsenostiach. Pýtajte sa, zdieľajte rady a učte sa od ďalších tvorcov."
       />
       <Container>
         <ForumPage

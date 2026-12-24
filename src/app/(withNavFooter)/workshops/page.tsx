@@ -63,8 +63,8 @@ const page = async ({
       {/* description="Learn new skills and techniques from industry professionals." */}
       <BrowseHeader
         image={AllImages.workspaceBanner}
-        title="Fotografické a video workshopy"
-        description="Objavte praktické kurzy vedené fotografmi a kameramanmi z praxe."
+        title="Fotografické kurzy a video workshopy"
+        description="Rozvíjajte svoje zručnosti vo fotografovaní a natáčaní. Objavte praktické kurzy a workshopy vedené fotografmi a kameramanmi."
       />
       <Container>
         <WorkshopsPage

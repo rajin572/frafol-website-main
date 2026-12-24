@@ -73,8 +73,8 @@ export default function Footer() {
             <div className="lg:col-span-5">
               <Image src={AllImages?.logo} alt="FRAFOL Logo" className="h-12 w-auto" sizes="200px" />
               <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/60">
-                Nájdite skúsených fotografov a kameramanov, pozrite si ich portfóliá a jednoducho si
-                objednajte svoje ďalšie fotenie alebo natáčanie.
+                Frafol spája fotografov, kameramanov a klientov na Slovensku. Prezrite si portfóliá tvorcov a
+                vyberte si fotografa alebo kameramana na svoje ďalšie fotenie či natáčanie.
               </p>
               <div className="mt-6 flex gap-2.5">
                 {socials.map(({ href, label, icon: Icon }) => (

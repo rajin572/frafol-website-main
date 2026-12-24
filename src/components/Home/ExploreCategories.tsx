@@ -34,8 +34,9 @@ const ExploreCategories = async ({
     <section className="bg-[#fbf7f4] py-20 sm:py-24">
       <Container>
         <SectionHeader
-          title="Aké fotky či video si predstavujete?"
-          description="Plánujete svadbu, túžite po rodinných fotkách alebo potrebujete video pre svoju značku? Nájdite si fotografa alebo kameramana, ktorého štýl vám sadne."
+          as="h2"
+          title="Fotografické a videové služby pre každú príležitosť"
+          description="Hľadáte svadobného fotografa, rodinné fotenie alebo reklamné video? Vyberte si službu a objavte tvorcov, ktorých štýl vám vyhovuje."
         />
         <div className="mt-12">
           <Suspense

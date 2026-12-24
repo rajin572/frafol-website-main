@@ -32,8 +32,8 @@ const VideographeyPage = async ({ searchParams }: { searchParams: any }) => {
       {/* title="Browse All Videography Categories" */}
       {/* description="Explore our complete range of specialized videography services to match your specific project needs." */}
       <BrowseHeader
-        title="Nájdite kameramana podľa svojich predstáv"
-        description="Svadobné video, záznam podujatia alebo reklama pre vašu značku? Vyberte si kategóriu, nájdite svojho kameramana a objednajte si natáčanie."
+        title="Nájdite kameramana na Slovensku"
+        description="Potrebujete svadobné video, záznam podujatia alebo reklamné video pre svoju značku? Vyberte si videoslužbu, prezrite si portfóliá a nájdite kameramana podľa svojich predstáv."
       >
         <PhotographyPageSearch />
       </BrowseHeader>

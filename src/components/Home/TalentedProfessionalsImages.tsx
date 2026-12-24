@@ -28,7 +28,7 @@ const TalentedProfessionalsImages = async () => {
   return (
     <section className="bg-[#fbf7f4] py-20 sm:py-24">
       <Container>
-        <SectionHeader title="Od našich talentovaných tvorcov" />
+        <SectionHeader as="h2" title="Od našich talentovaných tvorcov" />
         <div className="mt-12">
           <ImageGallery<IRandomImages>
             data={randomImages}

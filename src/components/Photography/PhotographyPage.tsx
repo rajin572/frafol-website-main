@@ -32,8 +32,8 @@ const PhotographyPage = async ({ searchParams }: { searchParams: any }) => {
       {/* title="Browse All Photography Categories" */}
       {/* description="Explore our complete range of specialized photography services to match your specific project needs." */}
       <BrowseHeader
-        title="Nájdite fotografa podľa svojich predstáv"
-        description="Svadba, rodinné fotenie alebo nové portréty? Vyberte si kategóriu, nájdite svojho fotografa a objednajte si fotenie."
+        title="Nájdite fotografa na Slovensku"
+        description="Hľadáte svadobného fotografa, rodinné fotenie alebo profesionálny portrét? Vyberte si fotografickú službu, prezrite si portfóliá a nájdite tvorcu podľa svojich predstáv."
       >
         <PhotographyPageSearch />
       </BrowseHeader>

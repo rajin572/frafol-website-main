@@ -24,6 +24,16 @@ export const clientsAccordions = [
     /* content: "If the result does not match the agreed scope of service, simply contact support at cvak@frafol.sk. The payment remains held until the situation is clarified. The platform helps mediate a solution between the client and the professional." */
     content: "Ak výsledok nezodpovedá dohodnutému rozsahu služby, kontaktujte podporu na cvak@frafol.sk. Platba zostáva zadržaná, kým sa situácia nevyjasní. Platforma pomáha sprostredkovať riešenie medzi klientom a fotografom alebo kameramanom.",
   },
+  {
+    /* title: "How does payment for an order work?" */
+    title: "Ako funguje platba za objednávku?",
+    content: "Objednávku uhradíte vopred cez platformu Frafol. Platba sa tvorcovi neuvoľní ihneď, ale až po dokončení objednávky podľa pravidiel platformy.",
+  },
+  {
+    /* title: "When will I receive the finished photos or video?" */
+    title: "Kedy dostanem hotové fotografie alebo video?",
+    content: "Termín dodania nájdete v popise vybraného balíka alebo si ho dohodnete s tvorcom pri objednávke cez formulár. Ak potrebujete hotové fotografie či video do konkrétneho dátumu, dohodnite si termín s tvorcom cez správy ešte pred objednaním.",
+  },
 ];
 
 export const professionalsAccordions = [
@@ -50,5 +60,15 @@ export const professionalsAccordions = [
     title: "Ako sa doručujú fotografie alebo videá?",
     /* content: "Finished work is sent via messages. It is recommended to use external storage services that do not reduce file quality (e.g., uschovna.sk, mab.to)." */
     content: "Po označení objednávky ako dodanej fotograf alebo kameraman vyplní formulár, kde uvedie, kde klient nájde fotografie alebo videá, prípadne priloží odkaz na externé úložisko, napríklad My Air Bridge, Úschovňa alebo Google Drive. Klient tak dostane súbory v plnej kvalite a môže si ich jednoducho stiahnuť.",
+  },
+  {
+    /* title: "How much does it cost to use Frafol?" */
+    title: "Koľko stojí používanie platformy Frafol?",
+    content: "Registrácia a vytvorenie profilu sú bezplatné. Frafol vám z ceny vašej služby nestrháva províziu. Servisný poplatok hradí klient navyše k cene objednávky.",
+  },
+  {
+    /* title: "Can I set my own prices and packages?" */
+    title: "Môžem si nastaviť vlastné ceny a balíky služieb?",
+    content: "Áno, ceny aj obsah balíkov si určujete sami. Pri každom balíku uvediete, čo zahŕňa, cenu, dĺžku fotenia alebo natáčania a termín dodania. Klient tak vopred vie, čo si objednáva.",
   },
 ];

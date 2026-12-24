@@ -26,10 +26,11 @@ const Marketplace = async () => {
     <section className="bg-white py-20 sm:py-24">
       <Container>
         <SectionHeader
+          as="h2"
           /* title="Marketplace" */
-          title="Bazár"
+          title="Foto bazár – fotografická a videotechnika"
           /* description="Browse and buy equipment from professionals in the industry." */
-          description="Prezrite si ponuku príslušenstva a nakúpte od fotografov a kameramanov"
+          description="Prezrite si ponuky fotoaparátov, objektívov, audiotechniky a príslušenstva od fotografov a kameramanov."
         />
         <div className="mt-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -44,7 +45,7 @@ const Marketplace = async () => {
               variant="secondary"
             >
               {/* View All */}
-              Zobraziť všetko
+              Prejsť do fotobazára
             </ReuseButton>
           </div>
         </div>

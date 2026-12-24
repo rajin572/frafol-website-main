@@ -22,14 +22,15 @@ const FeaturedProfessionals = async () => {
   return (
     <section className="bg-white py-20 sm:py-24">
       {professionals?.length > 0 && (
-        <JsonLd data={professionalListSchema("Vyberte si svojho tvorcu", "/", professionals, "featured")} />
+        <JsonLd data={professionalListSchema("Vyberte si tvorcu podľa portfólia", "/", professionals, "featured")} />
       )}
       <Container>
         {/* title="Featured Professionals" */}
         {/* description="Discover our top-rated photographers and videographers" */}
         <SectionHeader
-          title="Vyberte si svojho tvorcu"
-          description="Objavte našich najlepšie hodnotených fotografov a kameramanov"
+          as="h2"
+          title="Vyberte si tvorcu podľa portfólia"
+          description="Porovnajte štýl tvorby, služby a dostupné hodnotenia fotografov a kameramanov."
         />
 
         <div className="mt-12">

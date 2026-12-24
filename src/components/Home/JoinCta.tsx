@@ -7,8 +7,8 @@ import { AllImages } from "../../../public/assets/AllImages";
 
 // Call to action for creators, right above the footer. Copy from the client (Andrea).
 const points = [
-  "Bezplatný profil, vaše portfólio a objednávky na jednom mieste.",
-  "Cenu si určujete Vy a Frafol vám z nej nič nestrháva.",
+  "Bezplatný profil, portfólio a objednávky na jednom mieste.",
+  "Cenu svojich služieb si určujete sami a FRAFOL si z nej neúčtuje províziu.",
 ];
 
 // Only for visitors without an account: a logged-in user (client or creator) is never asked to
@@ -22,7 +22,7 @@ export default async function JoinCta() {
         <div className="grid overflow-hidden rounded-2xl bg-secondary-color lg:grid-cols-2">
           <div className="px-6 py-12 sm:px-12 sm:py-14 lg:px-14 lg:py-16">
             <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-white">
-              Fotíte alebo natáčate? Oslovte nových klientov.
+              Ste fotograf alebo kameraman? Oslovte nových klientov.
             </h2>
             <ul className="mt-6 flex flex-col gap-3">
               {points.map((p) => (

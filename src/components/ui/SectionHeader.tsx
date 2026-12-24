@@ -10,6 +10,8 @@ interface SectionHeaderProps {
   description?: string;
   /** "dark" for sections on a dark background. */
   tone?: "light" | "dark";
+  /** Heading tag of the title: "h2" for a section on a page that already has its own h1. */
+  as?: "h1" | "h2";
 }
 
 // Shared section / page heading, used across the whole website. Plain typography, no decoration.
@@ -20,6 +22,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
   title,
   description,
   tone = "light",
+  as: Heading = "h1",
 }) => {
   const dark = tone === "dark";
   return (
@@ -35,14 +38,14 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
         </h2>
       )}
       {title && (
-        <h1
+        <Heading
           className={cn(
             "mb-4 text-2xl sm:text-3xl lg:text-[2.5rem] font-bold tracking-tight leading-tight",
             dark ? "text-white" : "text-base-color"
           )}
         >
           {title}
-        </h1>
+        </Heading>
       )}
       {description && (
         <p

@@ -7,8 +7,8 @@ import HeroStage from "./HeroStage";
 // The headline is not animated on purpose (LCP element), neither is the photo in the scene.
 
 const heroButtons = [
-  { href: "/photography", label: "Fotografi" },
-  { href: "/videography", label: "Kameramani" },
+  { href: "/photography", label: "Nájsť fotografa" },
+  { href: "/videography", label: "Nájsť kameramana" },
 ];
 
 export default function Banner() {
@@ -34,7 +34,7 @@ export default function Banner() {
           {/* ---------- Text ---------- */}
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.6rem] font-extrabold leading-[1.15] tracking-tight text-base-color">
-              Nájdite si{" "}
+              Nájdite{" "}
               <span className="relative inline-block text-secondary-color">
                 fotografa
                 <svg
@@ -46,12 +46,12 @@ export default function Banner() {
                   <path d="M2 9 C 50 2, 150 2, 198 8" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
                 </svg>
               </span>{" "}
-              alebo <span className="text-secondary-color">kameramana</span> na každú príležitosť
+              alebo <span className="text-secondary-color">kameramana</span> na Slovensku
             </h1>
 
             <p className="mt-6 max-w-xl text-base sm:text-lg text-base-color/75 font-medium leading-relaxed">
-              Objavte skúsených fotografov a kameramanov z celého Slovenska. Prezrite si ich portfóliá a
-              jednoducho si objednajte fotenie alebo natáčanie podľa svojich predstáv.
+              Vyberte si tvorcu na svadbu, rodinné fotenie, portrét či firemné video. Prezrite si portfóliá a
+              nájdite fotografa alebo kameramana podľa svojich predstáv.
             </p>
 
             {/* Two entry buttons (the search bar used to be here) */}

@@ -24,7 +24,8 @@ const FAQ = () => {
       <Container>
         <SectionHeader
           /* title="Frequently asked questions" */
-          title="Často kladené otázky"
+          as="h2"
+          title="Časté otázky o fotení a natáčaní cez Frafol"
           /* description="Everything you need to know about the product and billing." */
           description="Všetko, čo potrebujete vedieť o službe a platbách"
         />

@@ -25,9 +25,10 @@ const Testimonial = async () => {
       <Container>
         <SectionHeader
           /* title="Their Experience, In Their Words" */
-          title="Ich skúsenosť, Ich slovami"
+          as="h2"
+          title="Skúsenosti s platformou Frafol"
           /* description="Hear from clients who found their perfect visual professional through our platform" */
-          description="Prečítajte si skúsenosti klientov, ktorí si cez našu platformu našli ideálneho fotografa alebo kameramana"
+          description="Prečítajte si hodnotenia klientov aj tvorcov a zistite, aké majú skúsenosti s platformou Frafol."
         />
         <div className="mt-12 relative">
           <TestimonialSlider data={testimonials} />

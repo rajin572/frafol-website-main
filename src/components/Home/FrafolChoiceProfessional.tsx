@@ -24,11 +24,12 @@ const FrafolChoiceProfessional = async () => {
 
     return (
         <section className="bg-white py-20 sm:py-24">
-            <JsonLd data={professionalListSchema("Odporúča Frafol", "/", professionals, "frafol-choice")} />
+            <JsonLd data={professionalListSchema("Fotografi a kameramani, ktorých odporúča FRAFOL", "/", professionals, "frafol-choice")} />
             <Container>
                 <SectionHeader
-                    title="Odporúča Frafol"
-                    description="Objavte našich overených fotografov a videografov"
+                    as="h2"
+                    title="Fotografi a kameramani, ktorých odporúča FRAFOL"
+                    description="Prezrite si odporúčaných tvorcov, ich portfóliá, služby a cenové ponuky."
                 />
 
                 <FeaturedProfessionalSlider data={professionals} />
@@ -40,7 +41,7 @@ const FrafolChoiceProfessional = async () => {
                         variant="secondary"
                     >
                         {/* See More */}
-                        Zobraziť viac
+                        Zobraziť viac tvorcov
                     </ReuseButton>
                 </div>
             </Container>

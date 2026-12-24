@@ -71,7 +71,10 @@ const MarketPlace = async ({ searchParams }: { searchParams: any }) => {
         <div className="mt-16 sm:mt-20">
           {/* title="Market Place" */}
           {/* description="Browse and buy equipment from professionals in the industry." */}
-          <SectionHeader title="Bazár" description="Prezrite si ponuku techniky a nakúpte od fotografov a kameramanov." />
+          <SectionHeader
+            title="Foto bazár – fotografická a videotechnika"
+            description="Prezrite si ponuky fotoaparátov, objektívov, audiotechniky a príslušenstva od fotografov a kameramanov."
+          />
           {
             (userData?.role === "both" || userData?.role === "photographer" || userData?.role === "videographer") && (
               <div className="mt-8 flex justify-end">

@@ -5,7 +5,7 @@ import ExploreCategories from "@/components/Home/ExploreCategories";
 import FAQ from "@/components/Home/FAQ";
 import FeaturedProfessionals from "@/components/Home/FeaturedProfessionals";
 import FrafolChoiceProfessional from "@/components/Home/FrafolChoiceProfessional";
-import HowItWorks, { howItWorksSteps } from "@/components/Home/HowItWorks";
+import HowItWorks, { howItWorksHeading, howItWorksSteps } from "@/components/Home/HowItWorks";
 import JoinCta from "@/components/Home/JoinCta";
 import Marketplace from "@/components/Home/Marketplace";
 import TalentedProfessionalsImages from "@/components/Home/TalentedProfessionalsImages";
@@ -34,8 +34,8 @@ const HomePage = ({
           }),
           faqSchema([...clientsAccordions, ...professionalsAccordions]),
           howToSchema({
-            name: "Ako to funguje",
-            description: "Od výberu fotografa či kameramana až po hotové fotografie a videá. Všetko jednoducho na jednom mieste.",
+            name: howItWorksHeading.title,
+            description: howItWorksHeading.description,
             path: "/",
             steps: howItWorksSteps,
           }),
